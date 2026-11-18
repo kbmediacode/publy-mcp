@@ -44,4 +44,4 @@ Einzelheiten stehen in der [Datenschutzerklärung](https://publy.ch/datenschutz)
 
 ## Sicherheitslücke melden
 
-Bitte an hallo@publy.ch und nicht als öffentliches Issue.
+Siehe [SECURITY.md](../SECURITY.md).
