@@ -3,7 +3,7 @@
   "name": "ch.publy/publy",
   "title": "publy.ch",
   "description": "Social media, Google reviews, blog and AI visibility for Swiss businesses: read, draft, schedule.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "websiteUrl": "https://publy.ch",
   "repository": {
     "url": "https://github.com/kbmediacode/publy-mcp",
@@ -13,19 +13,15 @@
     {
       "src": "https://publy.ch/apple-touch-icon.png",
       "mimeType": "image/png",
-      "sizes": ["180x180"]
+      "sizes": [
+        "180x180"
+      ]
     }
   ],
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://auth.publy.ch/functions/v1/mcp/{kennung}",
-      "variables": {
-        "kennung": {
-          "description": "Workspace ID (20 hex characters). Found in publy.ch under Einrichtung > MCP.",
-          "isRequired": true
-        }
-      }
+      "url": "https://auth.publy.ch/functions/v1/mcp"
     }
   ]
 }

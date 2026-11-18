@@ -18,7 +18,7 @@ publy.ch ist das Social-Media- und Sichtbarkeitswerkzeug für Betriebe in der Sc
 |---|---|
 | Art | Gehosteter Remote-MCP-Server, nichts zu installieren |
 | Transport | Streamable HTTP, zustandslos |
-| Adresse | `https://auth.publy.ch/functions/v1/mcp/<kennung>`, eine Adresse je Arbeitsbereich |
+| Adresse | `https://auth.publy.ch/functions/v1/mcp`. Den Arbeitsbereich wählst du beim Anmelden. |
 | Anmeldung | OAuth 2.1 mit PKCE (ChatGPT, Claude) oder Zugangsschlüssel als Bearer-Token (Cursor, Claude Code) |
 | Protokollversionen | `2025-11-25`, `2025-06-18`, `2025-03-26` |
 | Werkzeuge | 25, siehe [docs/werkzeuge.md](docs/werkzeuge.md) und [tools.json](tools.json) |
@@ -46,9 +46,14 @@ publy.ch erzeugt über diesen Zugang keine Bilder. Ein fertiges Bild nimmt der S
 
 ## Verbinden in drei Schritten
 
-1. In publy.ch unter **Einrichtung → MCP** die Adresse deines Arbeitsbereichs kopieren.
-2. Im Assistenten einen eigenen Connector oder MCP-Server mit dieser Adresse anlegen.
-3. Mit deinem publy.ch-Konto anmelden, die Rechte wählen und erlauben.
+1. Im Assistenten einen eigenen Connector oder MCP-Server mit dieser Adresse anlegen:
+   ```
+   https://auth.publy.ch/functions/v1/mcp
+   ```
+2. Mit deinem publy.ch-Konto anmelden.
+3. Den Arbeitsbereich und die Rechte wählen und erlauben.
+
+Eine Verbindung gilt für einen Arbeitsbereich. Für einen zweiten Arbeitsbereich im selben Assistenten nimmst du dessen eigene Adresse aus **Einrichtung → MCP** (`https://auth.publy.ch/functions/v1/mcp/<kennung>`).
 
 Die Anleitung für jeden Assistenten steht in [docs/verbinden.md](docs/verbinden.md).
 

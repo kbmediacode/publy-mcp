@@ -1,5 +1,10 @@
 # Änderungen
 
+## 1.1.0 (2026-11-18)
+
+- Gemeinsame Adresse `https://auth.publy.ch/functions/v1/mcp`: den Arbeitsbereich wählt man beim Anmelden
+- Die Adresse je Arbeitsbereich bleibt für mehrere Arbeitsbereiche und Zugangsschlüssel
+
 ## 1.0.0 (2026-11-18)
 
 - Erste öffentliche Beschreibung des Servers

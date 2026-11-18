@@ -2,13 +2,13 @@
 
 ## Ein Zugang, ein Arbeitsbereich
 
-Jeder Zugang gilt für genau einen Arbeitsbereich. Ein Assistent kann über diese Verbindung auch dann nichts aus einem anderen Arbeitsbereich lesen oder ändern, wenn dieselbe Person dort ebenfalls Mitglied ist. Verlässt die Person, die verbunden hat, den Arbeitsbereich, gilt ihr Zugang nicht mehr.
+Jeder Zugang gilt für genau einen Arbeitsbereich, auch über die gemeinsame Adresse: Der Arbeitsbereich wird bei der Zustimmung gewählt und ist danach fest. Ein Assistent kann über diese Verbindung auch dann nichts aus einem anderen Arbeitsbereich lesen oder ändern, wenn dieselbe Person dort ebenfalls Mitglied ist. Verlässt die Person, die verbunden hat, den Arbeitsbereich, gilt ihr Zugang nicht mehr.
 
 ## Anmeldung
 
 - **OAuth 2.1** mit dynamischer Client-Registrierung, nur PKCE mit `S256`, die Rücksprungadresse muss exakt stimmen
 - Autorisierungsserver: `https://publy.ch` (Metadaten unter `https://publy.ch/.well-known/oauth-authorization-server`)
-- Metadaten der Ressource: `https://auth.publy.ch/functions/v1/mcp/<kennung>/.well-known/oauth-protected-resource`
+- Metadaten der Ressource: `https://auth.publy.ch/functions/v1/mcp/.well-known/oauth-protected-resource` (gemeinsame Adresse) und `https://auth.publy.ch/functions/v1/mcp/<kennung>/.well-known/oauth-protected-resource` (Adresse je Arbeitsbereich)
 - Zustimmung auf `https://publy.ch/mcp/zustimmung`: Dort wählt man die Rechte und erlaubt den Zugriff.
 - Ein Autorisierungscode gilt zehn Minuten und nur einmal. Wird er ein zweites Mal eingelöst, wird der Zugang widerrufen.
 - Zugriffstokens gelten eine Stunde. Erneuerungstokens gelten 30 Tage und werden bei jeder Erneuerung ausgetauscht.

@@ -16,7 +16,7 @@ publy.ch is a social media and visibility tool for Swiss businesses. It brings s
 |---|---|
 | Type | Hosted remote MCP server, nothing to install |
 | Transport | Streamable HTTP, stateless |
-| Endpoint | `https://auth.publy.ch/functions/v1/mcp/<id>`, one address per workspace |
+| Endpoint | `https://auth.publy.ch/functions/v1/mcp`. You choose the workspace when signing in. |
 | Auth | OAuth 2.1 with PKCE (ChatGPT, Claude) or an access key as bearer token (Cursor, Claude Code) |
 | Protocol versions | `2025-11-25`, `2025-06-18`, `2025-03-26` |
 | Tools | 25, see [docs/werkzeuge.md](docs/werkzeuge.md) and [tools.json](tools.json) |
@@ -38,9 +38,14 @@ It **cannot** connect or disconnect channels, change plan, billing or access, or
 
 ## Connect
 
-1. In publy.ch, open **Einrichtung → MCP** and copy your workspace address.
-2. Add a custom connector or MCP server with that address in your assistant.
-3. Sign in with your publy.ch account, choose permissions and allow access.
+1. Add a custom connector or MCP server in your assistant with this address:
+   ```
+   https://auth.publy.ch/functions/v1/mcp
+   ```
+2. Sign in with your publy.ch account.
+3. Choose the workspace and permissions, then allow access.
+
+Each connection is bound to one workspace. To connect a second workspace in the same assistant, use that workspace's own address from **Einrichtung → MCP** (`https://auth.publy.ch/functions/v1/mcp/<id>`).
 
 Step-by-step instructions for each assistant (in German) are in [docs/verbinden.md](docs/verbinden.md).
 
