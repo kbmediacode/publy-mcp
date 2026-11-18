@@ -1,0 +1,11 @@
+Copyright (c) 2026 KBX GmbH, St. Erhard, Schweiz
+
+Die Dokumentation in diesem Repository (Texte, tools.json, server.json) steht
+unter der Lizenz Creative Commons Namensnennung 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/deed.de
+
+Ausgenommen sind die Logos und Bildmarken im Ordner assets/ sowie die Marke
+"publy". Sie dürfen nur verwendet werden, um auf den publy.ch MCP-Server
+hinzuweisen, etwa in einem Verzeichnis von MCP-Servern.
+
+Der MCP-Server selbst ist nicht Teil dieses Repositorys und nicht quelloffen.
