@@ -12,12 +12,10 @@ Dieser MCP-Server ist nur ein Zugang zu publy.ch für KI-Assistenten. Er deckt e
 | **Design und Bilder** | Brand-Kit aus der Website (Farben, Schriften, Logo, Ton), Visuals im Look des Betriebs, Carousels, Werbeanzeigen, KI-Bildstudio bis 4K | Teilweise: Galerie lesen, fertige Bilder hochladen. Bilder erzeugt der Server nicht. |
 | **Kommentare** | Kommentare aller Kanäle in einer Liste, drei Antwortvorschläge in der Stimme des Betriebs, am Handy als Antwortstapel | Ja: lesen, Antworten vorschlagen und senden |
 | **Google-Bewertungen** | Alle Bewertungen des Google-Profils, Antwortvorschläge, Automatik nur bei 4 und 5 Sternen, Website-Widget, Pflege des Google-Profils | Ja: lesen, Antworten vorschlagen und senden |
-| **QR-Codes** (ab Local) | QR-Codes für Theke, Tisch, Rechnung oder Schaufenster, zum Beispiel für Google-Bewertungen, dazu der Werbeaufsteller mit QR-Code für den Tresen. Das Ziel eines gedruckten Codes lässt sich nachträglich ändern, ohne neu zu drucken, und publy.ch zählt die Scans. | Nein, nur in der App |
+| **QR-Codes** | QR-Codes und fertige Poster für Theke, Tisch, Rechnung oder Schaufenster, zum Beispiel für Google-Bewertungen. Das Ziel eines gedruckten Codes lässt sich nachträglich ändern, ohne neu zu drucken, und publy.ch zählt die Scans. | Nein, nur in der App |
 | **KI-Sichtbarkeit** | Tägliche Messung, ob ChatGPT, Perplexity, Gemini und Claude den Betrieb nennen, Lücken, Quellen, Blogartikel direkt ins CMS, Google-Profil-Note, Monatsreport | Teilweise: Messung lesen, Blogentwürfe lesen, nachbessern, zurückweisen und freigeben |
-| **Formulare und Anfragen** (publy Premium) | Formulare für Anfragen, Offerten und Bewerbungen, eingebettet oder auf eigener Seite, mit Datei-Upload und CSV-Export | Teilweise: Anfragen lesen |
+| **Formulare und Anfragen** | Formulare für Anfragen, Offerten und Bewerbungen, eingebettet oder auf eigener Seite, mit Datei-Upload und CSV-Export | Teilweise: Anfragen lesen |
 | **Betriebswissen** | Bestätigte Angaben des Betriebs (Angebote, Preise, Standort, Rechtliches), damit Texte nichts Falsches behaupten | Ja: lesen, Angaben vorschlagen |
-
-Ausführlich, Bereich für Bereich: [Wissensbeiträge](wissen/README.md).
 
 ## Für Assistenten und Verzeichnisse
 

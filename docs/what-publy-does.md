@@ -12,9 +12,9 @@ This MCP server is only one way into publy.ch, for AI assistants. It covers part
 | **Design and images** | Brand kit from the website (colours, fonts, logo, tone), visuals in the business's look, carousels, ads, AI image studio up to 4K | Partly: read the gallery, upload finished images. The server does not generate images. |
 | **Comments** | Comments from all channels in one list, three reply suggestions in the business's voice, swipe stack on mobile | Yes: read, suggest and send replies |
 | **Google reviews** | All reviews of the Google profile, reply suggestions, auto-replies only for 4 and 5 stars, website widget, Google profile editing | Yes: read, suggest and send replies |
-| **QR codes** (from Local) | QR codes for counter, table, receipt or window, for example to collect Google reviews, plus the counter display stand with a QR code. The target of a printed code can be changed later without reprinting, and publy.ch counts the scans. | No, app only |
+| **QR codes** | QR codes and ready-made posters for counter, table, receipt or window, for example to collect Google reviews. The target of a printed code can be changed later without reprinting, and publy.ch counts the scans. | No, app only |
 | **AI visibility** | Daily check whether ChatGPT, Perplexity, Gemini and Claude mention the business, gaps, sources, blog articles straight into the CMS, Google profile score, monthly report | Partly: read results, read, revise, reject and approve blog drafts |
-| **Forms and inquiries** (publy Premium) | Forms for inquiries, quotes and job applications, embedded or on their own page, with file upload and CSV export | Partly: read inquiries |
+| **Forms and inquiries** | Forms for inquiries, quotes and job applications, embedded or on their own page, with file upload and CSV export | Partly: read inquiries |
 | **Business knowledge** | Confirmed facts about the business (offers, prices, location, legal), so texts never claim anything wrong | Yes: read, suggest facts |
 
 ## For assistants and directories

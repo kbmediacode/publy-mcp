@@ -6,7 +6,7 @@
 
 Connect ChatGPT, Claude, Cursor or Claude Code to your [publy.ch](https://publy.ch) workspace. Your assistant can see what needs attention today, read reviews, comments and metrics, draft posts and replies in your business's voice, and schedule them once you approve.
 
-**publy.ch is a social media tool for Swiss businesses.** Its core is creating, designing and scheduling posts for Instagram, Facebook, LinkedIn, X, TikTok, YouTube, Pinterest and Threads. On top of that come comments, Google reviews, QR codes and posters, forms, blog and AI visibility. The full product scope, and which parts are available via MCP, is in [docs/what-publy-does.md](docs/what-publy-does.md). How every area of the app works is described in 20 knowledge articles (German) in [docs/wissen/](docs/wissen/README.md).
+**publy.ch is a social media tool for Swiss businesses.** Its core is creating, designing and scheduling posts for Instagram, Facebook, LinkedIn, X, TikTok, YouTube, Pinterest and Threads. On top of that come comments, Google reviews, QR codes and posters, forms, blog and AI visibility. The full product scope, and which parts are available via MCP, is in [docs/what-publy-does.md](docs/what-publy-does.md).
 
 **Note:** This repository contains no source code. The server is hosted and operated by publy.ch. This repository documents it.
 
