@@ -6,7 +6,7 @@
 
 Connect ChatGPT, Claude, Cursor or Claude Code to your [publy.ch](https://publy.ch) workspace. Your assistant can see what needs attention today, read reviews, comments and metrics, draft posts and replies in your business's voice, and schedule them once you approve.
 
-publy.ch is a social media and visibility tool for Swiss businesses. It brings social media scheduling, Google reviews, blog, form inquiries and AI visibility together in one place.
+**publy.ch is a social media tool for Swiss businesses.** Its core is creating, designing and scheduling posts for Instagram, Facebook, LinkedIn, X, TikTok, YouTube, Pinterest and Threads. On top of that come comments, Google reviews, QR codes and posters, forms, blog and AI visibility. The full product scope, and which parts are available via MCP, is in [docs/what-publy-does.md](docs/what-publy-does.md).
 
 **Note:** This repository contains no source code. The server is hosted and operated by publy.ch. This repository documents it.
 
@@ -26,6 +26,7 @@ publy.ch is a social media and visibility tool for Swiss businesses. It brings s
 
 ## What the assistant can do
 
+- **Social media:** write captions in the business's voice, create drafts, schedule posts on up to eight channels, a whole month at once, read published posts and their metrics
 - **Read:** today's open items, metrics, Google reviews, comments, published posts, form inquiries, gallery, verified business facts, AI visibility and blog drafts
 - **Upload photos in chat:** in Claude, a window opens where you drop your photos and the assistant schedules them
 - **Accept finished images:** images created by the assistant or an image tool go into the gallery and can be scheduled with a post
@@ -34,7 +35,7 @@ publy.ch is a social media and visibility tool for Swiss businesses. It brings s
 
 Channels: Instagram, Facebook, LinkedIn, X (Twitter), TikTok, YouTube, Pinterest and Threads, depending on what the workspace has connected.
 
-It **cannot** connect or disconnect channels, change plan, billing or access, or delete anything. publy.ch does not generate images through this connection.
+This MCP access **cannot** create QR codes or posters, connect or disconnect channels, change plan, billing or access, or delete anything. publy.ch does not generate images through this connection. These limits apply to the MCP access only; the app does all of this, see [docs/what-publy-does.md](docs/what-publy-does.md).
 
 ## Connect
 

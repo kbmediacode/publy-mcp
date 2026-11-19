@@ -6,7 +6,7 @@
 
 Verbinde ChatGPT, Claude, Cursor oder Claude Code mit deinem Arbeitsbereich in [publy.ch](https://publy.ch). Dein Assistent sieht dann, was heute offen ist, liest Bewertungen, Kommentare und Kennzahlen, schreibt Beiträge und Antworten in der Stimme deines Betriebs und plant sie ein, wenn du Ja sagst.
 
-publy.ch ist das Social-Media- und Sichtbarkeitswerkzeug für Betriebe in der Schweiz: Social-Media-Planung, Google-Bewertungen, Blog, Formularanfragen und KI-Sichtbarkeit an einem Ort.
+**publy.ch ist ein Social-Media-Werkzeug für Betriebe in der Schweiz.** Kern ist das Erstellen, Gestalten und Planen von Beiträgen für Instagram, Facebook, LinkedIn, X, TikTok, YouTube, Pinterest und Threads. Dazu kommen Kommentare, Google-Bewertungen, QR-Codes und Poster, Formulare, Blog und KI-Sichtbarkeit. Den ganzen Produktumfang und was davon über MCP geht zeigt [docs/was-publy-macht.md](docs/was-publy-macht.md).
 
 > **English:** see [README.en.md](README.en.md).
 
@@ -28,6 +28,7 @@ publy.ch ist das Social-Media- und Sichtbarkeitswerkzeug für Betriebe in der Sc
 
 ## Was der Assistent kann
 
+- **Social Media:** Beitragstexte in der Stimme des Betriebs schreiben, Beiträge als Entwurf anlegen und auf bis zu acht Kanälen einplanen, auch einen ganzen Monat auf einmal, veröffentlichte Beiträge und ihre Zahlen lesen
 - **Lesen:** was heute offen ist, Kennzahlen, Google-Bewertungen, Kommentare, veröffentlichte Beiträge, Formularanfragen, Galerie, Betriebswissen, KI-Sichtbarkeit und Blogentwürfe
 - **Fotos im Chat hochladen:** In Claude öffnet sich ein Fenster, du ziehst die Fotos hinein und der Assistent plant sie ein
 - **Eigene Bilder übernehmen:** Bilder, die dein Assistent oder ein Bild-Werkzeug erstellt hat, landen in deiner Galerie und lassen sich mit einem Beitrag einplanen
@@ -36,8 +37,11 @@ publy.ch ist das Social-Media- und Sichtbarkeitswerkzeug für Betriebe in der Sc
 
 Kanäle: Instagram, Facebook, LinkedIn, X (Twitter), TikTok, YouTube, Pinterest und Threads, je nachdem, was im Arbeitsbereich verbunden ist.
 
-### Was er nicht kann
+### Was dieser Zugang nicht kann
 
+Das betrifft nur den MCP-Zugang. In der App kann publy.ch das alles, siehe [docs/was-publy-macht.md](docs/was-publy-macht.md).
+
+- QR-Codes und Poster anlegen
 - Kanäle verbinden oder trennen
 - Plan, Zahlung oder Zugänge ändern
 - Etwas löschen

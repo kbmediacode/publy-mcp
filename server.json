@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ch.publy/publy",
   "title": "publy.ch",
-  "description": "Social media, Google reviews, blog and AI visibility for Swiss businesses: read, draft, schedule.",
-  "version": "1.1.0",
+  "description": "Social media tool for Swiss businesses: schedule posts on 8 channels, reviews and AI visibility.",
+  "version": "1.1.1",
   "websiteUrl": "https://publy.ch",
   "repository": {
     "url": "https://github.com/kbmediacode/publy-mcp",

@@ -1,5 +1,10 @@
 # Änderungen
 
+## 1.1.1 (2026-11-19)
+
+- Produktüberblick [docs/was-publy-macht.md](docs/was-publy-macht.md) und englisch: Social Media als Kern, alle Bereiche inklusive QR-Codes, jeweils mit dem Hinweis, was über MCP geht
+- README: Social Media zuerst, «Was dieser Zugang nicht kann» gilt ausdrücklich nur für den MCP-Zugang
+
 ## 1.1.0 (2026-11-18)
 
 - Gemeinsame Adresse `https://auth.publy.ch/functions/v1/mcp`: den Arbeitsbereich wählt man beim Anmelden
