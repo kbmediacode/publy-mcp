@@ -6,7 +6,7 @@
 
 Verbinde ChatGPT, Claude, Cursor oder Claude Code mit deinem Arbeitsbereich in [publy.ch](https://publy.ch). Dein Assistent sieht dann, was heute offen ist, liest Bewertungen, Kommentare und Kennzahlen, schreibt Beiträge und Antworten in der Stimme deines Betriebs und plant sie ein, wenn du Ja sagst.
 
-**publy.ch ist ein Social-Media-Werkzeug für Betriebe in der Schweiz.** Kern ist das Erstellen, Gestalten und Planen von Beiträgen für Instagram, Facebook, LinkedIn, X, TikTok, YouTube, Pinterest und Threads. Dazu kommen Kommentare, Google-Bewertungen, QR-Codes und Poster, Formulare, Blog und KI-Sichtbarkeit. Den ganzen Produktumfang und was davon über MCP geht zeigt [docs/was-publy-macht.md](docs/was-publy-macht.md).
+**publy.ch ist ein Social-Media-Werkzeug für Betriebe in der Schweiz.** Kern ist das Erstellen, Gestalten und Planen von Beiträgen für Instagram, Facebook, LinkedIn, X, TikTok, YouTube, Pinterest und Threads. Dazu kommen Kommentare, Google-Bewertungen, QR-Codes und Poster, Formulare, Blog und KI-Sichtbarkeit. Den ganzen Produktumfang und was davon über MCP geht zeigt [docs/was-publy-macht.md](docs/was-publy-macht.md). Wie jeder Bereich der App funktioniert, steht in 20 Wissensbeiträgen unter [docs/wissen/](docs/wissen/README.md).
 
 > **English:** see [README.en.md](README.en.md).
 

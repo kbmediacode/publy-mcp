@@ -3,7 +3,7 @@
   "name": "ch.publy/publy",
   "title": "publy.ch",
   "description": "Social media tool for Swiss businesses: schedule posts on 8 channels, reviews and AI visibility.",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "websiteUrl": "https://publy.ch",
   "repository": {
     "url": "https://github.com/kbmediacode/publy-mcp",
