@@ -78,7 +78,7 @@ Mit Zugangsschlüssel:
 
 ## Der erste Aufruf
 
-Ein guter Anfang ist eine Frage wie „Was ist heute in publy offen?“. Der Assistent ruft dann `lage_heute` auf. `arbeitsbereich` zeigt den verbundenen Arbeitsbereich, den Plan, die verbleibenden Aktionen und die Rechte des Zugangs.
+Ein guter Anfang ist eine Frage wie „Was ist heute in publy offen?“. Der Assistent ruft dann `lage_heute` auf. `arbeitsbereich` zeigt den verbundenen Arbeitsbereich, den Plan, die verbleibenden Credits und die Rechte des Zugangs.
 
 ## Trennen
 

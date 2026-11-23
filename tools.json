@@ -3,7 +3,7 @@
     {
       "name": "arbeitsbereich",
       "title": "Arbeitsbereich",
-      "description": "Name und Plan des verbundenen Arbeitsbereichs, verbleibende Aktionen im Monat und die Rechte dieses Zugangs. Gut als erster Aufruf.",
+      "description": "Name und Plan des verbundenen Arbeitsbereichs, verbleibende Credits im Monat und die Rechte dieses Zugangs. Gut als erster Aufruf.",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -314,7 +314,7 @@
     {
       "name": "beitragstext_vorschlagen",
       "title": "Beitragstext vorschlagen",
-      "description": "Schreibt einen Social-Media-Text in der Stimme des Betriebs, mit seinem Betriebswissen. Kostet 1 Aktion. Optional ein Galeriebild als Vorlage fuer den Text.",
+      "description": "Schreibt einen Social-Media-Text in der Stimme des Betriebs, mit seinem Betriebswissen. Kostet 0.1 Credit. Optional ein Galeriebild als Vorlage fuer den Text.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -372,7 +372,7 @@
     {
       "name": "antwort_vorschlagen",
       "title": "Antwort vorschlagen",
-      "description": "Schreibt bis zu drei Antworten auf eine Google-Bewertung oder einen Kommentar, mit der Tonalitaet, den Bausteinen und der Abschlusszeile des Betriebs. Kostet 1 Aktion. Die erste Fassung wird als Entwurf gespeichert und steht in publy.ch in der Inbox im Antwortfeld. Gesendet wird nichts.",
+      "description": "Schreibt bis zu drei Antworten auf eine Google-Bewertung oder einen Kommentar, mit der Tonalitaet, den Bausteinen und der Abschlusszeile des Betriebs. Kostet 0.1 Credit. Die erste Fassung wird als Entwurf gespeichert und steht in publy.ch in der Inbox im Antwortfeld. Gesendet wird nichts.",
       "inputSchema": {
         "type": "object",
         "properties": {

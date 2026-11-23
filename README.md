@@ -75,7 +75,7 @@ Werkzeuge, für die ein Zugang kein Recht hat, sieht der Assistent gar nicht.
 
 ## Kosten
 
-Der Zugang selbst kostet nichts zusätzlich. Zwei Werkzeuge verbrauchen je eine Aktion aus dem Monatskontingent des Arbeitsbereichs, weil dabei ein Sprachmodell schreibt: `beitragstext_vorschlagen` und `antwort_vorschlagen`. Alles andere ist kostenlos.
+Der Zugang selbst kostet nichts zusätzlich. Zwei Werkzeuge verbrauchen je 0.1 Credit aus dem Monatsguthaben des Arbeitsbereichs, weil dabei ein Sprachmodell schreibt: `beitragstext_vorschlagen` und `antwort_vorschlagen`. Alles andere ist kostenlos.
 
 ## Sicherheit und Daten
 

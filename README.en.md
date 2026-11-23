@@ -62,7 +62,7 @@ Tools outside the granted permissions are not listed to the assistant.
 
 ## Cost
 
-The connection itself is included in the plan. Two tools use one action each from the workspace's monthly quota because a language model writes the text: `beitragstext_vorschlagen` and `antwort_vorschlagen`. Everything else is free.
+The connection itself is included in the plan. Two tools use 0.1 credit each from the workspace's monthly credit balance because a language model writes the text: `beitragstext_vorschlagen` and `antwort_vorschlagen`. Everything else is free.
 
 ## Security and data
 

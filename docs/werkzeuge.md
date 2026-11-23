@@ -2,14 +2,14 @@
 
 25 Werkzeuge in drei Rechtestufen. Die genauen Namen, Beschreibungen, Eingabeschemata und Annotationen, wie der Server sie bei `tools/list` liefert, stehen in [tools.json](../tools.json).
 
-**Aktionen:** Werkzeuge mit 1 verbrauchen eine Aktion aus dem Monatskontingent des Arbeitsbereichs. Alle anderen sind kostenlos.
+**Credits:** Werkzeuge mit einer Zahl verbrauchen so viele Credits aus dem Monatsguthaben des Arbeitsbereichs. Alle anderen sind kostenlos.
 
 ## Lesen
 
 | Werkzeug | Was es tut | Eingaben |
 |---|---|---|
 | `lage_heute` | Was heute offen ist: unbeantwortete Bewertungen und Kommentare, ungelesene Anfragen, Blogentwürfe vor der Freigabe, gespeicherte Antwortentwürfe | – |
-| `arbeitsbereich` | Name und Plan des Arbeitsbereichs, verbundene Kanäle, verbleibende Aktionen im Monat, Rechte dieses Zugangs | – |
+| `arbeitsbereich` | Name und Plan des Arbeitsbereichs, verbundene Kanäle, verbleibende Credits im Monat, Rechte dieses Zugangs | – |
 | `kennzahlen` | Zahlen für 7, 30 oder 90 Tage: Beiträge und Aufrufe, Follower je Kanal, neue Google-Bewertungen und Schnitt, Anfragen, Nennungen in KI-Antworten | `tage` |
 | `bewertungen_auflisten` | Google-Bewertungen mit Sternen, Text und vorhandener Antwort, auf Wunsch nur unbeantwortete | `nur_offen`, `anzahl` |
 | `kommentare_auflisten` | Kommentare unter den eigenen Beiträgen auf Instagram, Facebook und weiteren Kanälen | `nur_offen`, `anzahl` |
@@ -25,10 +25,10 @@
 
 Nichts davon wird öffentlich.
 
-| Werkzeug | Was es tut | Eingaben | Aktionen |
+| Werkzeug | Was es tut | Eingaben | Credits |
 |---|---|---|---|
-| `beitragstext_vorschlagen` | Social-Media-Text in der Stimme des Betriebs, mit seinem Betriebswissen, optional zu einem Galeriebild | `thema`, `kanaele`, `laenge`, `hashtags`, `bild_id` | 1 |
-| `antwort_vorschlagen` | Bis zu drei Antworten auf eine Bewertung oder einen Kommentar. Die erste Fassung liegt danach als Entwurf in der Inbox, gesendet wird nichts. | `quelle`, `id`, `anzahl` | 1 |
+| `beitragstext_vorschlagen` | Social-Media-Text in der Stimme des Betriebs, mit seinem Betriebswissen, optional zu einem Galeriebild | `thema`, `kanaele`, `laenge`, `hashtags`, `bild_id` | 0.1 |
+| `antwort_vorschlagen` | Bis zu drei Antworten auf eine Bewertung oder einen Kommentar. Die erste Fassung liegt danach als Entwurf in der Inbox, gesendet wird nichts. | `quelle`, `id`, `anzahl` | 0.1 |
 | `beitrag_entwurf_anlegen` | Beitrag mit Text und Bildern als Entwurf im Kalender. Der Betrieb plant ihn selbst ein. | `text`, `kanaele`, `bild_ids`, `termin` | – |
 | `blog_nachbessern` | Titel, Meta-Beschreibung und einzelne Textstellen eines Blogentwurfs ändern | `id`, `titel`, `meta_beschreibung`, `ersetzen` | – |
 | `blog_zurueckweisen` | Blogentwurf mit einer Anmerkung zurückweisen. Der nächste Schreiblauf berücksichtigt sie. | `id`, `anmerkung` | – |
