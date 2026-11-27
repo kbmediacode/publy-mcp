@@ -1,5 +1,14 @@
 # Änderungen
 
+## 1.2.0 (2026-11-27)
+
+- Das ganze Google-Unternehmensprofil: 27 neue Werkzeuge, zusammen 52
+- Lesen: `google_profil`, `google_profil_check` (mit dem Werkzeug je offenem Punkt), `google_kennzahlen` (Aufrufe, Klicks, Anrufe, Routen, Suchbegriffe), `google_fotos`, `google_merkmale`, `google_leistungen`, `google_speisekarte`, `google_aktionslinks`, `google_kategorien_suchen`, `google_orte_suchen`, `google_beitraege`, `bewertungen_automatik`
+- Entwerfen: `google_beitrag_entwurf`
+- Veröffentlichen: `google_profil_aendern` (auch Eröffnungsdatum und Einzugsgebiet), `google_oeffnungszeiten_setzen` (Woche, Feiertage, weitere Zeiten wie Lieferung), `google_foto_hinzufuegen`, `google_foto_entfernen`, `google_merkmale_setzen`, `google_leistungen_setzen`, `google_speisekarte_setzen`, `google_aktionslink_setzen`, `google_aktionslink_entfernen`, `google_beitrag_planen`, `google_beitrag_loeschen`, `bewertungsantwort_aendern`, `bewertungsantwort_loeschen`, `bewertungen_automatik_einstellen`
+- Alle Google-Werkzeuge sind kostenlos. Änderungen lassen sich mit `nur_pruefen` von Google prüfen, ohne zu speichern
+- `tools.json` wird jetzt aus dem Code des Servers erzeugt
+
 ## 1.1.2 (2026-11-23)
 
 - publy.ch rechnet in einer Währung: Credits statt Aktionen und KI-Credits. `beitragstext_vorschlagen` und `antwort_vorschlagen` kosten je 0.1 Credit

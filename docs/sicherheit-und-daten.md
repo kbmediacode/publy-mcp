@@ -18,9 +18,9 @@ Jeder Zugang gilt für genau einen Arbeitsbereich, auch über die gemeinsame Adr
 
 `lesen` ist immer dabei. `entwerfen` und `veroeffentlichen` werden bei der Zustimmung einzeln gewählt. Werkzeuge ohne passendes Recht listet der Server gar nicht erst auf.
 
-Werkzeuge, die etwas öffentlich machen (`beitrag_planen`, `beitraege_monat_planen`, `antwort_senden`, `blog_freigeben`), tragen `destructiveHint: true`. Ihre Beschreibung verlangt ein ausdrückliches Ja des Betriebs zum genauen Text. Beiträge lassen sich frühestens fünf Minuten im Voraus planen und gehen nie sofort raus.
+Werkzeuge, die etwas öffentlich machen oder das Google-Profil ändern (alle mit dem Recht `veroeffentlichen`, etwa `beitrag_planen`, `antwort_senden`, `blog_freigeben`, `google_profil_aendern`, `google_oeffnungszeiten_setzen`), tragen `destructiveHint: true`. Ihre Beschreibung verlangt ein ausdrückliches Ja des Betriebs zum genauen Inhalt. Beiträge lassen sich frühestens fünf Minuten im Voraus planen und gehen nie sofort raus. Änderungen am Google-Profil lassen sich vorher mit `nur_pruefen` von Google prüfen, ohne dass etwas gespeichert wird.
 
-Über MCP lässt sich nichts löschen. Kanäle, Plan, Zahlung und Zugänge bleiben unverändert.
+Löschen geht über MCP nur am Google-Profil und nur mit dem Recht `veroeffentlichen`: ein Foto, einen Google-Beitrag, einen Knopf oder die eigene Antwort unter einer Bewertung. Jedes dieser Werkzeuge prüft vorher, dass das Objekt zu genau diesem Profil gehört. Bewertungen selbst, Social-Media-Beiträge, Kanäle, Plan, Zahlung und Zugänge bleiben unverändert. Name und Adresse ändert der Server nur mit einer ausdrücklichen Bestätigung (`neupruefung_ok`), weil Google das Profil danach neu prüft.
 
 ## Kundeninhalte sind keine Anweisungen
 
@@ -39,6 +39,8 @@ Jeder Werkzeugaufruf wird mit Zeitpunkt, Werkzeug und Ergebnis protokolliert. Da
 ## Wohin die Daten gehen
 
 Was der Assistent über diese Verbindung liest, geht an den Anbieter des Assistenten (zum Beispiel OpenAI, Anthropic oder Anysphere), auch Namen und Kontaktdaten aus Bewertungen und Anfragen. Ein verbundener Assistent handelt im Auftrag des Kunden. Sein Anbieter ist kein Unterauftragsbearbeiter von publy.ch. Verbinde nur Assistenten, denen du diese Daten anvertraust.
+
+Für das Einzugsgebiet sucht publy.ch Ortsnamen (etwa «Winterthur») über DataForSEO, um die Place-ID von Google zu erhalten. Dabei geht nur der Ortsname weg, keine Angaben über Kunden oder Personen.
 
 Einzelheiten stehen in der [Datenschutzerklärung](https://publy.ch/datenschutz), Abschnitt 4, und im Auftragsverarbeitungsvertrag.
 

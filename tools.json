@@ -796,6 +796,1024 @@
         "idempotentHint": false,
         "openWorldHint": false
       }
+    },
+    {
+      "name": "google_profil",
+      "title": "Google-Profil lesen",
+      "description": "Das Google-Unternehmensprofil, live von Google: Name, Beschreibung, Telefon, Website, Kategorien, Adresse, Einzugsgebiet mit Orten, Oeffnungszeiten je Wochentag, kommende Sonderzeiten, weitere Zeiten (Lieferung, Abholung ...) samt den moeglichen Arten, Eroeffnungsdatum, Status, Bewertungslink und Maps-Link. Guter Einstieg vor jeder Aenderung.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "google_profil_check",
+      "title": "Google-Profil pruefen",
+      "description": "Wie vollstaendig und wirksam das Google-Profil ist: Punktzahl von 100, Punkte je Bereich (Bewertungen, Kategorien, Stammdaten, Oeffnungszeiten, Leistungen, Bilder, Links, Merkmale) und die offenen Punkte mit dem groessten Gewinn zuerst, je mit Ratschlag und dem Werkzeug, das ihn behebt. Dieselbe Rechnung wie im Tool. Mit neu_rechnen=true sofort neu gerechnet (dauert bis 30 Sekunden), sonst der Stand vom letzten taeglichen Lauf.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "neu_rechnen": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "google_kennzahlen",
+      "title": "Google-Profil: Zahlen und Suchbegriffe",
+      "description": "Wie das Google-Profil wirkt: Aufrufe, Website-Klicks, Anrufe und Routenanfragen (je rollende 30 Tage, mit Vergleich zum Stand vor 30 Tagen) und die Suchbegriffe, ueber die Menschen das Profil gefunden haben, je Monat. Aus dem taeglichen Abgleich, nicht live.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "suchbegriffe": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "default": 25,
+            "description": "Wie viele Suchbegriffe je Monat"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "google_fotos",
+      "title": "Google-Profil: Fotos",
+      "description": "Die Fotos und Videos im Google-Profil mit Rolle (COVER, LOGO, INTERIOR, ...), Link und Beschreibung. Die id braucht google_foto_entfernen.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "google_merkmale",
+      "title": "Google-Profil: Merkmale",
+      "description": "Die Merkmale des Profils (rollstuhlgerecht, WLAN, Kartenzahlung, nur mit Termin ...): welche gesetzt sind und welche es fuer die Hauptkategorie gibt, mit Art des Werts und moeglichen Werten. Die Namen (attributes/...) braucht google_merkmale_setzen.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "nur_gesetzte": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "google_leistungen",
+      "title": "Google-Profil: Leistungen",
+      "description": "Die Leistungen im Google-Profil mit Name, Beschreibung und Preis, dazu die vordefinierten Leistungsarten, die Google fuer die Kategorien des Betriebs kennt (die wirken staerker als frei formulierte).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "google_speisekarte",
+      "title": "Google-Profil: Speisekarte",
+      "description": "Die Speisekarte im Google-Profil, in Googles Form (Karten, Abschnitte, Gerichte mit Preis). Nur fuer Gastronomie.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "google_aktionslinks",
+      "title": "Google-Profil: Aktionslinks",
+      "description": "Die Knoepfe im Profil wie Termin buchen, Tisch reservieren, Bestellen oder Online-Shop, mit Adresse. Die id braucht google_aktionslink_setzen und google_aktionslink_entfernen.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "google_kategorien_suchen",
+      "title": "Google-Kategorien suchen",
+      "description": "Sucht im festen Kategorienverzeichnis von Google (z. B. \"Schreiner\", \"Coiffeur\"). Ein Profil nimmt nur Kategorien aus diesem Verzeichnis; die id braucht google_profil_aendern.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "suche": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "land": {
+            "type": "string",
+            "default": "CH",
+            "description": "Laendercode mit zwei Buchstaben"
+          }
+        },
+        "required": [
+          "suche"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "google_orte_suchen",
+      "title": "Orte fuer das Einzugsgebiet suchen",
+      "description": "Sucht Gemeinden, Bezirke, Kantone oder Laender fuer das Einzugsgebiet im Google-Profil und liefert je Treffer Name und Place-ID. Die Place-ID nimmt google_profil_aendern unter einzugsgebiet. Eine Suche dauert rund 15 Sekunden.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "suche": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Ortsname, z. B. \"Winterthur\" oder \"Kanton Zug\""
+          },
+          "land": {
+            "type": "string",
+            "default": "CH",
+            "description": "Laendercode mit zwei Buchstaben"
+          }
+        },
+        "required": [
+          "suche"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "google_beitraege",
+      "title": "Google-Beitraege",
+      "description": "Beitraege im Google-Profil (Neuigkeiten, Events, Angebote), geplante und veroeffentlichte, neueste zuerst, mit Status und Link. Die id braucht google_beitrag_loeschen.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "anzahl": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "bewertungen_automatik",
+      "title": "Antwort-Automatik lesen",
+      "description": "Wie publy.ch Google-Bewertungen automatisch beantwortet: ein oder aus, ab wie vielen Sternen, auch reine Sternwertungen, Tonalitaet, Zusatzvorgaben, Ortsbegriffe, dazu die letzten automatisch gesendeten Antworten.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "google_beitrag_entwurf",
+      "title": "Google-Beitrag als Entwurf",
+      "description": "Legt einen Beitrag fuer das Google-Profil (Neuigkeit, Event oder Angebot) als Entwurf im Kalender von publy.ch an. Geht nirgends raus, der Betrieb plant ihn selbst ein. Kostenlos.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "typ": {
+            "type": "string",
+            "enum": [
+              "STANDARD",
+              "EVENT",
+              "OFFER"
+            ],
+            "default": "STANDARD",
+            "description": "STANDARD (Neuigkeit), EVENT oder OFFER (Angebot)"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 1500,
+            "description": "Bei STANDARD Pflicht. Keine Telefonnummer, dafuer den Knopf CALL nehmen."
+          },
+          "bild_id": {
+            "type": "string",
+            "description": "Optional: ein Galeriebild (galerie_suchen, bild_hochladen, fotos_hochladen). Google nimmt eines, kein Video."
+          },
+          "knopf": {
+            "type": "string",
+            "enum": [
+              "BOOK",
+              "ORDER",
+              "SHOP",
+              "LEARN_MORE",
+              "SIGN_UP",
+              "CALL"
+            ],
+            "description": "Knopf unter dem Beitrag. Nicht bei OFFER."
+          },
+          "knopf_url": {
+            "type": "string",
+            "description": "Ziel des Knopfs (https://). Bei CALL nicht noetig."
+          },
+          "titel": {
+            "type": "string",
+            "maxLength": 58,
+            "description": "Titel bei EVENT und OFFER"
+          },
+          "beginn": {
+            "type": "string",
+            "description": "Bei EVENT und OFFER: Beginn, Datum (2026-12-06) oder Datum mit Zeit"
+          },
+          "ende": {
+            "type": "string",
+            "description": "Bei EVENT und OFFER: Ende"
+          },
+          "gutschein": {
+            "type": "string",
+            "maxLength": 58,
+            "description": "OFFER: Gutscheincode"
+          },
+          "einloese_url": {
+            "type": "string",
+            "description": "OFFER: Link zum Einloesen"
+          },
+          "bedingungen": {
+            "type": "string",
+            "maxLength": 1500,
+            "description": "OFFER: Bedingungen"
+          },
+          "termin": {
+            "type": "string",
+            "description": "Optional: vorgesehener Termin (ISO 8601), wird nicht ausgeloest"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "google_profil_aendern",
+      "title": "Google-Profil aendern",
+      "description": "Aendert Angaben im oeffentlichen Google-Profil: Beschreibung (hoechstens 750 Zeichen, ohne Links und Preise), Telefon, Website, Haupt- und weitere Kategorien (ids aus google_kategorien_suchen), Status (voruebergehend geschlossen oder offen), Eroeffnungsdatum und Einzugsgebiet (bis 20 Orte, als Name oder Place-ID aus google_orte_suchen). Name und Adresse nur mit neupruefung_ok=true, weil Google das Profil danach neu prueft und zeitweise ausblenden kann. Nur genannte Felder werden geaendert. Mit nur_pruefen=true prueft Google, ohne zu speichern. Nur nach ausdruecklichem Ja des Betriebs zum genauen Inhalt.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "beschreibung": {
+            "type": "string",
+            "maxLength": 750
+          },
+          "telefon": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Hauptnummer, z. B. +41 44 123 45 67"
+          },
+          "weitere_telefone": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "maxItems": 2
+          },
+          "website": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "hauptkategorie": {
+            "type": "string",
+            "description": "Kategorie-id, z. B. categories/gcid:carpenter"
+          },
+          "weitere_kategorien": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 9,
+            "description": "Ersetzt alle weiteren Kategorien"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "CLOSED_TEMPORARILY"
+            ],
+            "description": "Voruebergehend geschlossen oder wieder geoeffnet"
+          },
+          "eroeffnungsdatum": {
+            "type": "string",
+            "maxLength": 20,
+            "description": "Monat und Jahr der Eroeffnung, z. B. 2015-03, mit Tag 2015-03-01. Hoechstens ein Jahr voraus."
+          },
+          "einzugsgebiet": {
+            "type": "object",
+            "properties": {
+              "orte": {
+                "type": "array",
+                "maxItems": 20,
+                "items": {},
+                "description": "Ersetzt alle Orte. Je Ort ein Name (\"Winterthur\"), eine Place-ID oder {name, place_id}."
+              },
+              "orte_hinzufuegen": {
+                "type": "array",
+                "maxItems": 20,
+                "items": {},
+                "description": "Ergaenzt Orte, gleiche Form wie orte"
+              },
+              "orte_entfernen": {
+                "type": "array",
+                "maxItems": 20,
+                "items": {
+                  "type": "string"
+                },
+                "description": "Name oder Place-ID, wie google_profil sie zeigt"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Orte, in denen der Betrieb Kunden bedient. Ein Name wird ueber die Ortssuche aufgeloest (der erste Treffer gilt und steht im Ergebnis); bei Zweifel zuerst google_orte_suchen."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "Nur mit neupruefung_ok. Der echte Name, ohne Zusaetze wie Ort oder Werbung."
+          },
+          "adresse": {
+            "type": "object",
+            "properties": {
+              "strasse": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 3
+              },
+              "plz": {
+                "type": "string"
+              },
+              "ort": {
+                "type": "string"
+              },
+              "kanton": {
+                "type": "string",
+                "description": "Optional, sonst bleibt der bisherige"
+              },
+              "land": {
+                "type": "string",
+                "description": "Laendercode, sonst bleibt der bisherige"
+              }
+            },
+            "required": [
+              "strasse",
+              "plz",
+              "ort"
+            ],
+            "additionalProperties": false,
+            "description": "Nur mit neupruefung_ok und nur fuer ein Profil mit Ladenlokal"
+          },
+          "neupruefung_ok": {
+            "type": "boolean",
+            "description": "Der Betrieb weiss, dass Google nach einer Namens- oder Adressaenderung neu prueft"
+          },
+          "nur_pruefen": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "google_oeffnungszeiten_setzen",
+      "title": "Oeffnungszeiten und Feiertage setzen",
+      "description": "Aendert die Oeffnungszeiten im Google-Profil. woche: nur die genannten Tage werden ersetzt, z. B. {\"montag\":\"08:00-12:00, 13:30-18:00\",\"sonntag\":\"geschlossen\",\"freitag\":\"18:00-02:00\"} (ueber Mitternacht und \"24h\" gehen). sonderzeiten: Feiertage und Betriebsferien, je {datum, bis?, geschlossen} oder {datum, zeiten}; andere Sondertage bleiben. sonderzeiten_entfernen: Daten. weitere_zeiten: Zeiten fuer Lieferung, Abholung, Happy Hour und andere Arten, je Art eine Woche in derselben Schreibweise, z. B. {\"DELIVERY\":{\"montag\":\"11:00-14:00\"}}; welche Arten es gibt, zeigt google_profil unter weitere_zeiten_arten. weitere_zeiten_entfernen: ganze Arten. Mit nur_pruefen=true prueft Google, ohne zu speichern. Nur nach ausdruecklichem Ja des Betriebs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "woche": {
+            "type": "object",
+            "properties": {
+              "montag": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "dienstag": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "mittwoch": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "donnerstag": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "freitag": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "samstag": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "sonntag": {
+                "type": "string",
+                "maxLength": 120
+              }
+            },
+            "additionalProperties": false
+          },
+          "sonderzeiten": {
+            "type": "array",
+            "maxItems": 60,
+            "items": {
+              "type": "object",
+              "properties": {
+                "datum": {
+                  "type": "string",
+                  "description": "YYYY-MM-DD"
+                },
+                "bis": {
+                  "type": "string",
+                  "description": "Optional, letzter Tag eines Zeitraums"
+                },
+                "geschlossen": {
+                  "type": "boolean"
+                },
+                "zeiten": {
+                  "type": "string",
+                  "description": "z. B. 10:00-14:00"
+                }
+              },
+              "required": [
+                "datum"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "sonderzeiten_entfernen": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 60
+          },
+          "weitere_zeiten": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            },
+            "description": "Je Art (DELIVERY, TAKEOUT, HAPPY_HOUR, ...) eine Woche wie bei woche; nur genannte Tage werden ersetzt"
+          },
+          "weitere_zeiten_entfernen": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 30,
+            "description": "Ganze Arten, z. B. [\"HAPPY_HOUR\"]"
+          },
+          "nur_pruefen": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "google_foto_hinzufuegen",
+      "title": "Foto ins Google-Profil",
+      "description": "Legt ein Galeriebild (bild_id aus galerie_suchen, bild_hochladen oder fotos_hochladen) mit einer Rolle ins Google-Profil: COVER (Titelbild), PROFILE (Profilbild), LOGO, EXTERIOR (aussen), INTERIOR (innen), PRODUCT, AT_WORK, TEAMS, FOOD_AND_DRINK, MENU, COMMON_AREA, ROOMS, ADDITIONAL. Echte Fotos des Betriebs wirken, Grafiken mit Text lehnt Google oft ab. Nur nach ausdruecklichem Ja.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bild_id": {
+            "type": "string"
+          },
+          "rolle": {
+            "type": "string",
+            "enum": [
+              "COVER",
+              "PROFILE",
+              "LOGO",
+              "EXTERIOR",
+              "INTERIOR",
+              "PRODUCT",
+              "AT_WORK",
+              "FOOD_AND_DRINK",
+              "MENU",
+              "COMMON_AREA",
+              "ROOMS",
+              "TEAMS",
+              "ADDITIONAL"
+            ],
+            "default": "ADDITIONAL"
+          },
+          "beschreibung": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "bild_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "google_foto_entfernen",
+      "title": "Foto aus dem Google-Profil entfernen",
+      "description": "Entfernt ein Foto aus dem Google-Profil (id aus google_fotos). Laesst sich nicht rueckgaengig machen; das Bild in der Galerie von publy.ch bleibt. Nur nach ausdruecklichem Ja.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "id aus google_fotos (locations/.../media/...)"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "google_merkmale_setzen",
+      "title": "Merkmale setzen",
+      "description": "Setzt oder entfernt Merkmale im Google-Profil (Namen aus google_merkmale). setzen: [{name, wert}] mit wert true/false (BOOL), ein Wert (ENUM), eine Liste (REPEATED_ENUM) oder https-Adressen (URL). entfernen: Namen. Nur nach ausdruecklichem Ja.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "setzen": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "wert": {
+                  "description": "true/false, Text, Liste von Texten oder Adressen"
+                }
+              },
+              "required": [
+                "name",
+                "wert"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "entfernen": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "google_leistungen_setzen",
+      "title": "Leistungen setzen",
+      "description": "Aendert die Leistungen im Google-Profil. modus hinzufuegen (Standard) ergaenzt oder aktualisiert gleichnamige, entfernen nimmt die genannten Namen raus, ersetzen setzt die ganze Liste neu. Je Leistung: name, beschreibung (bis 300 Zeichen), preis (z. B. \"120\" oder \"89.50\", Waehrung des Landes) und optional leistungsart_id aus google_leistungen fuer eine vordefinierte Art. Nur nach ausdruecklichem Ja.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "modus": {
+            "type": "string",
+            "enum": [
+              "hinzufuegen",
+              "entfernen",
+              "ersetzen"
+            ],
+            "default": "hinzufuegen"
+          },
+          "leistungen": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 140
+                },
+                "beschreibung": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "preis": {
+                  "type": "string",
+                  "maxLength": 20
+                },
+                "leistungsart_id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "leistungen"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "google_speisekarte_setzen",
+      "title": "Speisekarte setzen",
+      "description": "Ersetzt die ganze Speisekarte im Google-Profil. speisekarten in Googles Form, wie google_speisekarte sie liefert: [{labels:[{displayName,languageCode}], sections:[{labels:[...], items:[{labels:[{displayName, description}], attributes:{price:{currencyCode:\"CHF\",units:\"24\"}}}]}]}]. Zuerst lesen, dann geaendert ganz zurueckschreiben. Nur nach ausdruecklichem Ja.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "speisekarten": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "speisekarten"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "google_aktionslink_setzen",
+      "title": "Aktionslink setzen",
+      "description": "Legt einen Knopf im Google-Profil an (Termin buchen, Tisch reservieren, Bestellen, Online-Shop ...) oder aendert einen bestehenden (mit id aus google_aktionslinks). art: APPOINTMENT, ONLINE_APPOINTMENT, DINING_RESERVATION, FOOD_ORDERING, FOOD_DELIVERY, FOOD_TAKEOUT, SHOP_ONLINE. Nur nach ausdruecklichem Ja.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Nur zum Aendern"
+          },
+          "art": {
+            "type": "string",
+            "enum": [
+              "APPOINTMENT",
+              "ONLINE_APPOINTMENT",
+              "DINING_RESERVATION",
+              "FOOD_ORDERING",
+              "FOOD_DELIVERY",
+              "FOOD_TAKEOUT",
+              "SHOP_ONLINE"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "bevorzugt": {
+            "type": "boolean",
+            "description": "Dieser Link gilt als Hauptlink seiner Art"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "google_aktionslink_entfernen",
+      "title": "Aktionslink entfernen",
+      "description": "Entfernt einen Knopf aus dem Google-Profil (id aus google_aktionslinks). Nur nach ausdruecklichem Ja.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "google_beitrag_planen",
+      "title": "Google-Beitrag planen",
+      "description": "Plant einen Beitrag im Google-Profil: Neuigkeit (STANDARD), EVENT (titel, beginn, ende) oder Angebot (OFFER: titel, beginn, ende und gutschein, einloese_url oder bedingungen). Optional ein Bild und ein Knopf (BOOK, ORDER, SHOP, LEARN_MORE, SIGN_UP, CALL). Termin mindestens 5 Minuten voraus. Nur nach ausdruecklichem Ja des Betriebs zum genauen Text.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "typ": {
+            "type": "string",
+            "enum": [
+              "STANDARD",
+              "EVENT",
+              "OFFER"
+            ],
+            "default": "STANDARD",
+            "description": "STANDARD (Neuigkeit), EVENT oder OFFER (Angebot)"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 1500,
+            "description": "Bei STANDARD Pflicht. Keine Telefonnummer, dafuer den Knopf CALL nehmen."
+          },
+          "bild_id": {
+            "type": "string",
+            "description": "Optional: ein Galeriebild (galerie_suchen, bild_hochladen, fotos_hochladen). Google nimmt eines, kein Video."
+          },
+          "knopf": {
+            "type": "string",
+            "enum": [
+              "BOOK",
+              "ORDER",
+              "SHOP",
+              "LEARN_MORE",
+              "SIGN_UP",
+              "CALL"
+            ],
+            "description": "Knopf unter dem Beitrag. Nicht bei OFFER."
+          },
+          "knopf_url": {
+            "type": "string",
+            "description": "Ziel des Knopfs (https://). Bei CALL nicht noetig."
+          },
+          "titel": {
+            "type": "string",
+            "maxLength": 58,
+            "description": "Titel bei EVENT und OFFER"
+          },
+          "beginn": {
+            "type": "string",
+            "description": "Bei EVENT und OFFER: Beginn, Datum (2026-12-06) oder Datum mit Zeit"
+          },
+          "ende": {
+            "type": "string",
+            "description": "Bei EVENT und OFFER: Ende"
+          },
+          "gutschein": {
+            "type": "string",
+            "maxLength": 58,
+            "description": "OFFER: Gutscheincode"
+          },
+          "einloese_url": {
+            "type": "string",
+            "description": "OFFER: Link zum Einloesen"
+          },
+          "bedingungen": {
+            "type": "string",
+            "maxLength": 1500,
+            "description": "OFFER: Bedingungen"
+          },
+          "termin": {
+            "type": "string",
+            "description": "ISO 8601 mit Zeitzone, z. B. 2026-12-01T09:00:00+01:00"
+          }
+        },
+        "required": [
+          "termin"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "google_beitrag_loeschen",
+      "title": "Google-Beitrag loeschen",
+      "description": "Loescht einen Beitrag, der nur im Google-Profil laeuft (id aus google_beitraege). Ein veroeffentlichter verschwindet bei Google, ein geplanter geht nicht mehr raus. Nur nach ausdruecklichem Ja.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "bewertungsantwort_aendern",
+      "title": "Bewertungsantwort aendern",
+      "description": "Ersetzt die bestehende Antwort des Betriebs unter einer Google-Bewertung durch einen neuen Text. Fuer eine noch unbeantwortete Bewertung antwort_senden nehmen. Nur nach ausdruecklichem Ja zum genauen Text.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id aus bewertungen_auflisten"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "bewertungsantwort_loeschen",
+      "title": "Bewertungsantwort loeschen",
+      "description": "Nimmt die Antwort des Betriebs unter einer Google-Bewertung zurueck. Die Bewertung selbst bleibt (loeschen kann sie nur Google). Nur nach ausdruecklichem Ja.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id aus bewertungen_auflisten"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "bewertungen_automatik_einstellen",
+      "title": "Antwort-Automatik einstellen",
+      "description": "Stellt ein, wie publy.ch Google-Bewertungen automatisch und ohne Rueckfrage beantwortet: eingeschaltet, ab_sternen (1 = alle), auch_ohne_text (reine Sternwertungen), tonalitaet, zusatzvorgaben (Freitext an das Sprachmodell), ortsbegriffe (fuer die lokale Sichtbarkeit). Nur genannte Felder aendern sich. Einschalten heisst: ab jetzt gehen Antworten oeffentlich raus. Nur nach ausdruecklichem Ja.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "eingeschaltet": {
+            "type": "boolean"
+          },
+          "ab_sternen": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "auch_ohne_text": {
+            "type": "boolean"
+          },
+          "tonalitaet": {
+            "type": "string",
+            "enum": [
+              "freundlich",
+              "professionell",
+              "herzlich",
+              "locker"
+            ]
+          },
+          "zusatzvorgaben": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "ortsbegriffe": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "maxItems": 10
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
     }
   ]
 }

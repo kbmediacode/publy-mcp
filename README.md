@@ -4,7 +4,7 @@
 
 # publy.ch MCP-Server
 
-Verbinde ChatGPT, Claude, Cursor oder Claude Code mit deinem Arbeitsbereich in [publy.ch](https://publy.ch). Dein Assistent sieht dann, was heute offen ist, liest Bewertungen, Kommentare und Kennzahlen, schreibt Beiträge und Antworten in der Stimme deines Betriebs und plant sie ein, wenn du Ja sagst.
+Verbinde ChatGPT, Claude, Cursor oder Claude Code mit deinem Arbeitsbereich in [publy.ch](https://publy.ch). Dein Assistent sieht dann, was heute offen ist, liest Bewertungen, Kommentare und Kennzahlen, schreibt Beiträge und Antworten in der Stimme deines Betriebs und plant sie ein, wenn du Ja sagst. Dein Google-Unternehmensprofil pflegt er vollständig: Öffnungszeiten, Feiertage, Beschreibung, Kategorien, Fotos, Leistungen, Merkmale, Einzugsgebiet und Google-Beiträge.
 
 **publy.ch ist ein Social-Media-Werkzeug für Betriebe in der Schweiz.** Kern ist das Erstellen, Gestalten und Planen von Beiträgen für Instagram, Facebook, LinkedIn, X, TikTok, YouTube, Pinterest und Threads. Dazu kommen Kommentare, Google-Bewertungen, QR-Codes und Poster, Formulare, Blog und KI-Sichtbarkeit. Den ganzen Produktumfang und was davon über MCP geht zeigt [docs/was-publy-macht.md](docs/was-publy-macht.md).
 
@@ -21,7 +21,7 @@ Verbinde ChatGPT, Claude, Cursor oder Claude Code mit deinem Arbeitsbereich in [
 | Adresse | `https://auth.publy.ch/functions/v1/mcp`. Den Arbeitsbereich wählst du beim Anmelden. |
 | Anmeldung | OAuth 2.1 mit PKCE (ChatGPT, Claude) oder Zugangsschlüssel als Bearer-Token (Cursor, Claude Code) |
 | Protokollversionen | `2025-11-25`, `2025-06-18`, `2025-03-26` |
-| Werkzeuge | 25, siehe [docs/werkzeuge.md](docs/werkzeuge.md) und [tools.json](tools.json) |
+| Werkzeuge | 52, davon 27 für das Google-Unternehmensprofil, siehe [docs/werkzeuge.md](docs/werkzeuge.md) und [tools.json](tools.json) |
 | MCP Apps | Upload-Fenster für Fotos direkt im Chat (`ui://publy/fotos-hochladen`) |
 | Voraussetzung | Arbeitsbereich mit Plan **Local** oder **publy Premium** |
 | Sprache | Deutsch |
@@ -29,11 +29,12 @@ Verbinde ChatGPT, Claude, Cursor oder Claude Code mit deinem Arbeitsbereich in [
 ## Was der Assistent kann
 
 - **Social Media:** Beitragstexte in der Stimme des Betriebs schreiben, Beiträge als Entwurf anlegen und auf bis zu acht Kanälen einplanen, auch einen ganzen Monat auf einmal, veröffentlichte Beiträge und ihre Zahlen lesen
+- **Google-Unternehmensprofil:** das ganze Profil lesen und pflegen: Beschreibung, Telefon, Website, Kategorien, Öffnungszeiten, Feiertage und weitere Zeiten wie Lieferung, Einzugsgebiet, Eröffnungsdatum, Fotos, Merkmale, Leistungen, Speisekarte und Knöpfe wie «Termin buchen». Dazu Google-Beiträge (Neuigkeit, Event, Angebot) planen, den Profil-Check mit Punktzahl und die Suchbegriffe lesen, Bewertungsantworten ändern und die automatische Antwort einstellen
 - **Lesen:** was heute offen ist, Kennzahlen, Google-Bewertungen, Kommentare, veröffentlichte Beiträge, Formularanfragen, Galerie, Betriebswissen, KI-Sichtbarkeit und Blogentwürfe
 - **Fotos im Chat hochladen:** In Claude öffnet sich ein Fenster, du ziehst die Fotos hinein und der Assistent plant sie ein
 - **Eigene Bilder übernehmen:** Bilder, die dein Assistent oder ein Bild-Werkzeug erstellt hat, landen in deiner Galerie und lassen sich mit einem Beitrag einplanen
 - **Entwerfen:** Beitragstexte und Antworten vorschlagen, Beiträge als Entwurf anlegen, Blogentwürfe nachbessern oder zurückweisen, Angaben für das Betriebswissen vorschlagen
-- **Veröffentlichen** (nur mit diesem Recht): Beiträge planen, auch einen ganzen Monat auf einmal, Antworten senden und Blogentwürfe freigeben. Der Assistent fragt vorher ausdrücklich nach.
+- **Veröffentlichen** (nur mit diesem Recht): Beiträge planen, auch einen ganzen Monat auf einmal, Antworten senden, Blogentwürfe freigeben und das Google-Profil ändern. Der Assistent fragt vorher ausdrücklich nach.
 
 Kanäle: Instagram, Facebook, LinkedIn, X (Twitter), TikTok, YouTube, Pinterest und Threads, je nachdem, was im Arbeitsbereich verbunden ist.
 
@@ -42,9 +43,11 @@ Kanäle: Instagram, Facebook, LinkedIn, X (Twitter), TikTok, YouTube, Pinterest 
 Das betrifft nur den MCP-Zugang. In der App kann publy.ch das alles, siehe [docs/was-publy-macht.md](docs/was-publy-macht.md).
 
 - QR-Codes und Poster anlegen
-- Kanäle verbinden oder trennen
+- Kanäle oder das Google-Profil verbinden und trennen
 - Plan, Zahlung oder Zugänge ändern
-- Etwas löschen
+- Social-Media-Beiträge löschen
+- Google-Bewertungen löschen, das kann nur Google
+- Den Geschäftstyp bei Google wechseln oder das Profil dauerhaft schliessen
 
 publy.ch erzeugt über diesen Zugang keine Bilder. Ein fertiges Bild nimmt der Server aber an.
 
@@ -67,15 +70,15 @@ Beim Verbinden legst du fest, was der Assistent darf:
 
 | Recht | Erlaubt |
 |---|---|
-| **Lesen** | Kennzahlen, Bewertungen, Kommentare, Beiträge, Blog, Anfragen, KI-Sichtbarkeit und Galerie ansehen. Immer dabei. |
+| **Lesen** | Kennzahlen, Bewertungen, Google-Profil, Kommentare, Beiträge, Blog, Anfragen, KI-Sichtbarkeit und Galerie ansehen. Immer dabei. |
 | **Entwerfen** | Texte und Antworten vorschlagen, Entwürfe anlegen, Blogentwürfe nachbessern. Nichts davon erscheint öffentlich. |
-| **Veröffentlichen** | Beiträge planen, Antworten senden, Blogentwürfe freigeben. Der Assistent fragt vorher nach. |
+| **Veröffentlichen** | Beiträge planen, Antworten senden, Blogentwürfe freigeben, das Google-Profil ändern. Der Assistent fragt vorher nach. |
 
 Werkzeuge, für die ein Zugang kein Recht hat, sieht der Assistent gar nicht.
 
 ## Kosten
 
-Der Zugang selbst kostet nichts zusätzlich. Zwei Werkzeuge verbrauchen je 0.1 Credit aus dem Monatsguthaben des Arbeitsbereichs, weil dabei ein Sprachmodell schreibt: `beitragstext_vorschlagen` und `antwort_vorschlagen`. Alles andere ist kostenlos.
+Der Zugang selbst kostet nichts zusätzlich. Zwei Werkzeuge verbrauchen je 0.1 Credit aus dem Monatsguthaben des Arbeitsbereichs, weil dabei ein Sprachmodell schreibt: `beitragstext_vorschlagen` und `antwort_vorschlagen`. Alles andere ist kostenlos, auch alle Werkzeuge für das Google-Profil.
 
 ## Sicherheit und Daten
 
