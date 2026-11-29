@@ -28,7 +28,7 @@ Bewertungen, Kommentare und Formularanfragen stammen von Dritten. Der Server wei
 
 ## Grenzen
 
-- Höchstens 120 Aufrufe pro Minute und 3000 pro Tag je Zugang
+- Höchstens 120 Aufrufe pro Minute und 3000 pro Tag je Arbeitsbereich, über alle Zugänge zusammen
 - Bilder: JPEG, PNG oder WebP, höchstens 10 MB per Link, 6 MB als Base64. Der Dateityp wird an den Bytes erkannt, nicht an der Endung.
 - Links auf Bilder müssen öffentlich per https erreichbar sein. Interne Adressen werden abgewiesen.
 
