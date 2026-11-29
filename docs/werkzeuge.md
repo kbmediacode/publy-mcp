@@ -54,7 +54,7 @@
 | `google_kategorien_suchen` | Sucht im festen Kategorienverzeichnis von Google | `suche`, `land` |
 | `google_orte_suchen` | Sucht Gemeinden, Kantone oder Länder für das Einzugsgebiet und liefert ihre Place-ID | `suche`, `land` |
 | `google_beitraege` | Geplante und veröffentlichte Google-Beiträge (Neuigkeit, Event, Angebot) mit Status und Link | `anzahl` |
-| `bewertungen_automatik` | Wie publy.ch Bewertungen automatisch beantwortet, mit den letzten automatischen Antworten | keine |
+| `bewertungen_automatik` | Wie publy.ch Bewertungen automatisch beantwortet, ob die Antworten als automatisch gekennzeichnet sind, mit den letzten automatischen Antworten | keine |
 
 ## Entwerfen
 
@@ -66,7 +66,7 @@ Nichts davon wird öffentlich.
 | `antwort_vorschlagen` | Bis zu drei Antworten auf eine Bewertung oder einen Kommentar. Die erste Fassung liegt danach als Entwurf in der Inbox, gesendet wird nichts. | `quelle`, `id`, `anzahl` | 0.1 |
 | `beitrag_entwurf_anlegen` | Beitrag mit Text und Bildern oder einem Video als Entwurf im Kalender. Der Betrieb plant ihn selbst ein. | `text`, `kanaele`, `bild_ids`, `video_id`, `youtube_titel`, `youtube_format`, `termin` | keine |
 | `google_beitrag_entwurf` | Google-Beitrag (Neuigkeit, Event oder Angebot) als Entwurf im Kalender | wie `google_beitrag_planen`, `termin` freiwillig | keine |
-| `blog_nachbessern` | Titel, Meta-Beschreibung und einzelne Textstellen eines Blogentwurfs ändern | `id`, `titel`, `meta_beschreibung`, `ersetzen` | keine |
+| `blog_nachbessern` | Titel, Meta-Beschreibung und einzelne Textstellen eines Blogentwurfs ändern. War er schon freigegeben, wird er wieder Entwurf und braucht eine neue Freigabe. | `id`, `titel`, `meta_beschreibung`, `ersetzen` | keine |
 | `blog_zurueckweisen` | Blogentwurf mit einer Anmerkung zurückweisen. Der nächste Schreiblauf berücksichtigt sie. | `id`, `anmerkung` | keine |
 | `betriebsangabe_vorschlagen` | Eine Angabe für das Betriebswissen vorschlagen. Sie gilt erst, wenn der Betrieb sie bestätigt. | `gruppe`, `schluessel`, `titel`, `wert`, `preis` | keine |
 | `fotos_hochladen` | Öffnet im Chat ein Upload-Fenster für bis zu 10 Fotos (JPEG, PNG, WebP, vom Telefon auch HEIC). Die `bild_ids` kommen danach als Nachricht zurück. | `hinweis`, `anzahl` | keine |
@@ -152,7 +152,7 @@ Diese Werkzeuge stellen etwas öffentlich oder ändern es. Der Assistent zeigt v
 | `google_beitrag_loeschen` | Löscht einen Beitrag, der nur im Google-Profil läuft | `id` |
 | `bewertungsantwort_aendern` | Ersetzt die bestehende Antwort unter einer Google-Bewertung | `id`, `text` |
 | `bewertungsantwort_loeschen` | Nimmt die Antwort unter einer Google-Bewertung zurück. Die Bewertung selbst bleibt. | `id` |
-| `bewertungen_automatik_einstellen` | Schaltet die automatische Antwort auf Bewertungen ein oder aus und stellt sie ein: ab wie vielen Sternen, auch reine Sternwertungen, Tonalität, Zusatzvorgaben, Ortsbegriffe | `eingeschaltet`, `ab_sternen`, `auch_ohne_text`, `tonalitaet`, `zusatzvorgaben`, `ortsbegriffe` |
+| `bewertungen_automatik_einstellen` | Schaltet die automatische Antwort auf Bewertungen ein oder aus und stellt sie ein: ab wie vielen Sternen, auch reine Sternwertungen, Tonalität, Zusatzvorgaben, Ortsbegriffe, und ob unter jeder Antwort „Automatisch beantwortet.“ steht (Vorgabe an) | `eingeschaltet`, `ab_sternen`, `auch_ohne_text`, `tonalitaet`, `zusatzvorgaben`, `ortsbegriffe`, `als_automatisch_kennzeichnen` |
 
 Kanäle für `kanaele`: `instagram`, `facebook`, `linkedin`, `twitter`, `tiktok`, `youtube`, `pinterest`, `threads`. Instagram, TikTok, YouTube und Pinterest brauchen mindestens ein Bild. Google-Beiträge laufen über die eigenen Werkzeuge `google_beitrag_*`.
 

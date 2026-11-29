@@ -2,6 +2,9 @@
 
 ## 1.4.0 (2026-11-29)
 
+- Nachtrag am selben Abend, ohne neue Werkzeuge: `bewertungen_automatik_einstellen` nimmt `als_automatisch_kennzeichnen`. Automatische Antworten auf Google-Bewertungen tragen seither die Zeile „Automatisch beantwortet.“, Vorgabe an. `bewertungen_automatik` meldet die Einstellung als `als_automatisch_gekennzeichnet`
+- Nachtrag: `blog_nachbessern` nimmt bei einem schon freigegebenen Beitrag die Freigabe zurück. Er wird wieder Entwurf und muss neu freigegeben werden
+
 - 43 neue Werkzeuge, zusammen 106 (37 lesen, 35 entwerfen, 34 veröffentlichen). Jeder Bereich, der für Kunden live ist, lässt sich jetzt über MCP bedienen
 - QR-Codes: `qr_codes_auflisten`, `qr_code_scans`, `qr_code_anlegen`, `qr_code_ziel_aendern`, `qr_code_loeschen`
 - Formulare: `formulare_auflisten`, `formular_lesen`, `formular_anlegen` (auch aus Vorlagen), `formular_texte_aendern`, `formular_aufbau_setzen`, `formular_einstellungen_setzen`, `formular_veroeffentlichen`, `formular_zurueckziehen`, `formular_loeschen`, `formular_eingang_gelesen`, `formular_eingang_loeschen`. Formulare gehören zu publy Premium

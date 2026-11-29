@@ -498,7 +498,7 @@
     {
       "name": "blog_nachbessern",
       "title": "Blogentwurf nachbessern",
-      "description": "Aendert einen Blogentwurf: Titel, Meta-Beschreibung und einzelne Textstellen. Jede Ersetzung nennt den alten Text woertlich (er muss genau einmal vorkommen) und den neuen. Der Beitrag ist danach vor dem automatischen Pflegelauf geschuetzt.",
+      "description": "Aendert einen Blogentwurf: Titel, Meta-Beschreibung und einzelne Textstellen. Jede Ersetzung nennt den alten Text woertlich (er muss genau einmal vorkommen) und den neuen. Der Beitrag ist danach vor dem automatischen Pflegelauf geschuetzt. War er schon freigegeben, wird er wieder Entwurf und braucht eine neue Freigabe.",
       "recht": "entwerfen",
       "inputSchema": {
         "type": "object",
@@ -1096,7 +1096,7 @@
     {
       "name": "bewertungen_automatik",
       "title": "Antwort-Automatik lesen",
-      "description": "Wie publy.ch Google-Bewertungen automatisch beantwortet: ein oder aus, ab wie vielen Sternen, auch reine Sternwertungen, Tonalitaet, Zusatzvorgaben, Ortsbegriffe, dazu die letzten automatisch gesendeten Antworten.",
+      "description": "Wie publy.ch Google-Bewertungen automatisch beantwortet: ein oder aus, ab wie vielen Sternen, auch reine Sternwertungen, Tonalitaet, Zusatzvorgaben, Ortsbegriffe, ob unter jeder Antwort \"Automatisch beantwortet.\" steht, dazu die letzten automatisch gesendeten Antworten.",
       "recht": "lesen",
       "inputSchema": {
         "type": "object",
@@ -1874,7 +1874,7 @@
     {
       "name": "bewertungen_automatik_einstellen",
       "title": "Antwort-Automatik einstellen",
-      "description": "Stellt ein, wie publy.ch Google-Bewertungen automatisch und ohne Rueckfrage beantwortet: eingeschaltet, ab_sternen (1 = alle), auch_ohne_text (reine Sternwertungen), tonalitaet, zusatzvorgaben (Freitext an das Sprachmodell), ortsbegriffe (fuer die lokale Sichtbarkeit). Nur genannte Felder aendern sich. Einschalten heisst: ab jetzt gehen Antworten oeffentlich raus. Nur nach ausdruecklichem Ja.",
+      "description": "Stellt ein, wie publy.ch Google-Bewertungen automatisch und ohne Rueckfrage beantwortet: eingeschaltet, ab_sternen (1 = alle), auch_ohne_text (reine Sternwertungen), tonalitaet, zusatzvorgaben (Freitext an das Sprachmodell), ortsbegriffe (fuer die lokale Sichtbarkeit), als_automatisch_kennzeichnen (setzt \"Automatisch beantwortet.\" unter jede Antwort, Vorgabe an; abschalten nur auf ausdruecklichen Wunsch des Betriebs). Nur genannte Felder aendern sich. Einschalten heisst: ab jetzt gehen Antworten oeffentlich raus. Nur nach ausdruecklichem Ja.",
       "recht": "veroeffentlichen",
       "inputSchema": {
         "type": "object",
@@ -1910,6 +1910,9 @@
               "maxLength": 60
             },
             "maxItems": 10
+          },
+          "als_automatisch_kennzeichnen": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
