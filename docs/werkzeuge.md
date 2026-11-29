@@ -1,6 +1,6 @@
 # Werkzeuge
 
-63 Werkzeuge in drei Rechtestufen: 26 zum Lesen, 14 zum Entwerfen, 23 zum Veröffentlichen. Die genauen Namen, Beschreibungen, Eingabeschemata und Annotationen, wie der Server sie bei `tools/list` liefert, stehen in [tools.json](../tools.json). Die Datei wird aus dem Code des Servers erzeugt. Dieselbe Liste mit Anleitung steht unter [publy.ch/docs/mcp/werkzeuge/](https://publy.ch/docs/mcp/werkzeuge/).
+106 Werkzeuge in drei Rechtestufen: 37 zum Lesen, 35 zum Entwerfen, 34 zum Veröffentlichen. Die genauen Namen, Beschreibungen, Eingabeschemata und Annotationen, wie der Server sie bei `tools/list` liefert, stehen in [tools.json](../tools.json). Die Datei wird aus dem Code des Servers erzeugt. Dieselbe Liste mit Anleitung steht unter [publy.ch/docs/mcp/werkzeuge/](https://publy.ch/docs/mcp/werkzeuge/).
 
 **Credits:** Werkzeuge mit einer Zahl verbrauchen so viele Credits aus dem Monatsguthaben des Arbeitsbereichs. Alle anderen sind kostenlos.
 
@@ -22,6 +22,22 @@
 | `ki_fragen` | Die gemessenen Fragen mit Id, Status, Kategorie, Priorität und ob der Betrieb in den letzten 35 Tagen genannt wurde | `status`, `nur_luecken`, `kategorie`, `suche`, `anzahl` |
 | `freigaben_offen` | Alles, was auf ein Ja wartet: Blogentwürfe und gespeicherte Antwortentwürfe | keine |
 | `blog_entwurf_lesen` | Voller Text eines Blogbeitrags (Markdown) mit Titel, Meta-Beschreibung, Termin und Status | `id` |
+
+### QR-Codes, Formulare, Antworten, Marke, Vor Ort und Blog lesen
+
+| Werkzeug | Was es tut | Eingaben |
+|---|---|---|
+| `qr_codes_auflisten` | Die gezählten QR-Codes des Betriebs (Studio, QR-Codes), der dringendste zuerst: Name, Ziel, Kurzlink, Scans gesamt und in den letzten 30 Tagen und das Zustandswort (Nie gescannt, Eingeschlafen, Rückläufig, Neu, Aktiv) mit Erklärung. | keine |
+| `qr_code_scans` | Die Scans je Tag (Zürcher Kalendertage) für einen QR-Code oder, ohne id, für alle Codes zusammen, mit Summe und bestem Tag. | `id`, `tage` |
+| `formulare_auflisten` | Die Formulare des Betriebs (Studio, Formulare) mit Id, Status (online oder entwurf), öffentlicher Adresse auf gopubly.ch, Zahl der Eingänge und ungelesenen, letztem Eingang und Zahl der Felder, dazu die sechs Vorlagen für formular_anlegen. | keine |
+| `formular_lesen` | Ein Formular vollständig: Texte, Schritte mit Feldern (in der Form, die formular_aufbau_setzen nimmt), Regeln des Reiters Logik, Benachrichtigung, Weiterleitung, Status und Adresse. | `id` |
+| `antwort_vorgaben` | Die Bausteine (feste Sätze, die der Betrieb im Antwortfeld mit einem Klick einsetzt) und die Abschlusszeile unter jeder Antwort, wie in publy.ch unter "Bausteine und Abschlusszeile". | keine |
+| `bewertungs_widget` | Das Bewertungs-Widget für die eigene Website, wie im Reiter Widget unter Bewertungen: ein oder aus, ab wie vielen Sternen, wie viele Bewertungen es zeigt, die ganze Gestaltung (Layout, Farben, Schrift, Ecken, Inhalt), die öffentliche Adresse und beide Einbaucodes (mit Script oder als reiner iframe). | keine |
+| `bewertungslink` | Der Link, über den Kunden direkt eine Google-Bewertung schreiben, wie unter Bewertungen, "Mehr Bewertungen bekommen": für Mails, Rechnungen, Plakate oder einen QR-Code. | keine |
+| `betriebsangaben_auflisten` | Das ganze Betriebswissen mit Ids, wie unter Marke, Betrieb in publy.ch: Vorschläge aus Website, Google und PDFs (Prüfliste), bestätigte Angaben (auch interne) und auf Wunsch verworfene, je mit Quelle, Fundstelle und bei Änderungsvorschlägen dem bisherigen Wert. | `status`, `gruppe`, `anzahl` |
+| `marke` | Die Gestaltung der Marke wie unter Marke, Gestaltung in publy.ch: Name, Kurzbeschreibung, Website, Farben, Schriften, Eckenradius, Logo und Icon (mit allen hinterlegten zur Auswahl), Medien-Galerie und Produktfotos. | keine |
+| `baustellen_auflisten` | Die Baustellen aus Vor Ort, je mit Id, Name, Adresse, Chip (die Strasse) und Ort. | keine |
+| `blog_einstellungen` | Der Reiter Einstellungen der KI-Sichtbarkeit: ob der Blog läuft, Schlagzahl, Freigabe, wo die Beiträge erscheinen (Ziel, Adresse, verbundenes System ohne Zugangsdaten) und das Aussehen des Blogs (Erscheinungsbild, Titel, Farben, Form, Logo, Autor, Impressum, Bilder und Bildordner). | keine |
 
 ### Google-Unternehmensprofil lesen
 
@@ -61,6 +77,32 @@ Nichts davon wird öffentlich.
 | `ki_frage_hinzufuegen` | Nimmt eine eigene Frage in die Messung der KI-Sichtbarkeit auf, mit denselben Regeln wie im Tool (höchstens 150 aktive und 30 eigene Fragen) | `frage` | keine |
 | `ki_frage_entfernen` | Nimmt eine Frage aus der Messung. Sie wird archiviert, nicht gelöscht. | `id` | keine |
 
+### QR-Codes, Formulare, Antworten, Marke, Vor Ort und Blog entwerfen
+
+| Werkzeug | Was es tut | Eingaben | Credits |
+|---|---|---|---|
+| `qr_code_anlegen` | Legt einen gezählten QR-Code an, wie der Schalter "Scans zählen" in publy.ch. | `ziel`, `name` |  |
+| `formular_anlegen` | Legt ein Formular als Entwurf an, aus einer Vorlage und auf Wunsch gleich mit eigenen Texten oder eigenem Aufbau (schritte ersetzt die Schritte der Vorlage). | `vorlage`, `titel`, `ueberschrift`, `unterzeile`, `kennzeichen`, `knopf_absenden`, `knopf_weiter`, `knopf_zurueck`, `danke_titel`, `danke_text`, `datenschutz_hinweis`, `zusagen`, `schritte` |  |
+| `formular_texte_aendern` | Ändert Titel, Ueberschrift, Unterzeile, Knöpfe, Dankestext, Datenschutzhinweis und Zusagen eines Formulars. | `id`, `titel`, `ueberschrift`, `unterzeile`, `kennzeichen`, `knopf_absenden`, `knopf_weiter`, `knopf_zurueck`, `danke_titel`, `danke_text`, `datenschutz_hinweis`, `zusagen` |  |
+| `formular_aufbau_setzen` | Ersetzt die Schritte und Felder eines Formulars durch die übergebene Liste. | `id`, `schritte` |  |
+| `formular_eingang_gelesen` | Markiert einen Eingang eines Formulars als gelesen oder wieder als ungelesen, wie in publy.ch unter Formulare, Eingänge. | `id`, `gelesen` |  |
+| `baustein_anlegen` | Legt einen Baustein an (höchstens 8, je 500 Zeichen). | `text`, `gilt` |  |
+| `baustein_aendern` | Ändert den Text oder den Geltungsbereich (bewertung, kommentar, beides) eines Bausteins. | `nummer`, `text`, `gilt`, `bisher` |  |
+| `baustein_loeschen` | Entfernt einen Baustein. | `nummer`, `bisher` |  |
+| `abschlusszeile_setzen` | Setzt die Zeile unter jeder Antwort auf Bewertungen und Kommentare, etwa "Ihr Team der Schreinerei Muster" (eine Zeile, höchstens 120 Zeichen). | `abschlusszeile` |  |
+| `betriebsangabe_uebernehmen` | Übernimmt Vorschläge ins Betriebswissen, wie "Übernehmen" in der Prüfliste von publy.ch; mehrere Ids wie "Alle übernehmen". | `ids` |  |
+| `betriebsangabe_aendern` | Ändert Wert, Titel, Preis, Enddatum oder Sichtbarkeit einer Angabe im Betriebswissen, wie "Ändern" in publy.ch. | `id`, `wert`, `titel`, `preis`, `gueltig_bis`, `intern`, `uebernehmen` |  |
+| `betriebsangabe_verwerfen` | Verwirft Vorschläge oder nimmt bestätigte Angaben aus dem Betriebswissen, wie "Verwerfen" und "Entfernen" in publy.ch. | `ids` |  |
+| `schreibweise_setzen` | Wie publy.ch für den Betrieb schreibt, wie der Fragebogen Schreibweise unter Marke, Betrieb: Anrede, Ton und Sprache gelten für jeden Text, Länge, Einstieg, Titel, Fachbegriffe, Beispiele, Abschluss und Richtlinien nur für den Blog. | `anrede`, `ton`, `sprache`, `laenge`, `einstieg`, `titel`, `fachbegriffe`, `beispiele`, `abschluss`, `richtlinien` |  |
+| `betrieb_neu_lesen` | Liest die Website (bis zu zehn Seiten, mit Impressum) und, wenn verbunden, das Google-Profil neu und legt daraus Vorschläge für das Betriebswissen an, wie "Website und Google neu lesen" in publy.ch. | `website` |  |
+| `marke_aendern` | Ändert Name, Kurzbeschreibung, Farben (Hex wie #09333F), Schriften und Eckenradius der Marke, wie das Board unter Marke, Gestaltung. | `name`, `kurzbeschreibung`, `farben`, `schrift_titel`, `schrift_text`, `eckenradius` |  |
+| `marke_bild_setzen` | Setzt Logo oder Icon der Marke oder legt ein Bild in die Medien-Galerie oder zu den Produktfotos, wie unter Marke, Gestaltung. | `art`, `bild_id`, `nummer` |  |
+| `marke_bild_entfernen` | Entfernt ein Logo, Icon, Bild der Medien-Galerie oder Produktfoto aus der Marke, wie das X unter Marke, Gestaltung. | `art`, `nummer` |  |
+| `baustelle_anlegen` | Legt eine Baustelle für Vor Ort an: Name (Schlagzeile des Deckblatts, höchstens 80 Zeichen) und Adresse (Unterzeile, höchstens 120 Zeichen, etwa "Sonnenweg 12, 6212 St. | `name`, `adresse` |  |
+| `baustelle_aendern` | Ändert Name oder Adresse einer Baustelle aus Vor Ort. | `id`, `name`, `adresse` |  |
+| `baustelle_loeschen` | Löscht eine Baustelle aus Vor Ort. | `id` |  |
+| `vor_ort_text_vorschlagen` | Schreibt aus 1 bis 6 Fotos einer fertigen Arbeit und ein paar Stichworten einen Vor-Ort-Beitrag, wie Studio, Vor Ort in publy.ch: einen Kerntext, eine Fassung je Kanal, die Hashtags für den ersten Kommentar, das Leitfoto und Alt-Texte. | `bild_ids`, `stichworte`, `baustelle_id`, `ort`, `kanaele` | 0.1 |
+
 ## Veröffentlichen
 
 Diese Werkzeuge stellen etwas öffentlich oder ändern es. Der Assistent zeigt vorher den genauen Inhalt und wartet auf ein ausdrückliches Ja.
@@ -76,6 +118,22 @@ Diese Werkzeuge stellen etwas öffentlich oder ändern es. Der Assistent zeigt v
 | `blog_freigabe_einstellen` | Ob jeder Blogbeitrag vor dem Erscheinen freigegeben werden muss (manuell) oder nach bestandener Prüfung von selbst erscheint (automatisch) | `freigabe` |
 | `antwort_senden` | Sendet eine Antwort öffentlich unter eine Google-Bewertung oder einen Kommentar | `quelle`, `id`, `text` |
 | `blog_freigeben` | Gibt einen Blogentwurf frei. Er erscheint am geplanten Termin auf dem Blog des Betriebs. | `id` |
+
+### QR-Codes, Formulare, Widget und Blog veröffentlichen
+
+| Werkzeug | Was es tut | Eingaben |
+|---|---|---|
+| `qr_code_ziel_aendern` | Hängt das Ziel eines gezählten QR-Codes um, wie "Ziel umhängen" in publy.ch: der nächste Scan des gedruckten Codes landet am neuen Ziel. | `id`, `ziel`, `name` |
+| `qr_code_loeschen` | Gibt einen gezählten QR-Code auf und macht seinen Platz frei, wie "Aufgeben" in publy.ch. | `id`, `trotz_scans` |
+| `formular_einstellungen_setzen` | Die Einstellungen aus dem Reiter Teilen: Adresse auf gopubly.ch (adresse_kurz, ändern bricht schon verteilte Links), wohin Eingänge gemeldet werden (leer: an den Inhaber), ob sofort oder als Übersicht am Abend, Weiterleitung auf eine eigene Dankeseite und die eigene Datenschutzerklärung (beide nur https, leer entfernt sie). | `id`, `adresse_kurz`, `benachrichtigung_email`, `sofort_melden`, `weiterleitung_url`, `datenschutz_url` |
+| `formular_veroeffentlichen` | Stellt ein Formular online: es ist danach unter seiner Adresse auf gopubly.ch für jeden erreichbar und nimmt Eingänge an. | `id` |
+| `formular_zurueckziehen` | Nimmt ein Formular offline: unter seiner Adresse ist es nicht mehr erreichbar und nimmt keine Eingänge mehr an. | `id` |
+| `formular_loeschen` | Löscht ein Formular endgültig, samt allen Eingängen (sie hängen am Formular und lassen sich nicht wiederherstellen). | `id`, `eintraege_loeschen_ok` |
+| `formular_eingang_loeschen` | Löscht einen Eingang eines Formulars endgültig, etwa auf Wunsch der Person, die ihn geschickt hat. | `id` |
+| `bewertungs_widget_einstellen` | Stellt das Bewertungs-Widget ein, wie der Reiter Widget in publy.ch. | `eingeschaltet`, `ab_sternen`, `layout`, `ausgangslage`, `farben`, `schrift`, `ecken`, `kante`, `schatten`, `abstand`, `anzahl`, `textlaenge`, `ueberschrift`, `kopf`, `profilbild`, `datum`, `google_zeichen`, `antwort_inhaber`, `knopf_bewerten` |
+| `blog_betrieb_einstellen` | Lässt die KI-Sichtbarkeit laufen (tägliche Messung, Plan, Schreiben und Veröffentlichen der Blogbeiträge) oder hält sie an, wie der Schalter in den Einstellungen. | `betrieb` |
+| `blog_ziel_einstellen` | Wo die Blogbeiträge erscheinen, wie "Ziel der Beiträge" in den Einstellungen: subdomain (der Blog, den publy.ch ausliefert) oder verbindung (das schon verbundene System des Betriebs, etwa WordPress, Shopify oder ein Repo; die Verbindung bleibt beim Wechsel bestehen). | `ziel`, `modus` |
+| `blog_aussehen_aendern` | Ändert das Aussehen des Blogs wie der Kasten Aussehen in den Einstellungen der KI-Sichtbarkeit: Erscheinungsbild (website: Farben und Schrift der eigenen Website, publy: schlicht), Titel, Untertitel, Link zur Website, Farben (Hex), Übersicht, Ecken, Logo und Symbol (bild_id aus der Galerie, marke für das Logo der Marke, leer entfernt), Autor, Impressum- und Datenschutz-Adresse, Bilder an oder aus, Bildquelle (erzeugen oder eigene), Bildstil und der eigene Bildordner. | `erscheinungsbild`, `titel`, `untertitel`, `link_zur_website`, `farben`, `uebersicht`, `ecken`, `logo`, `symbol`, `autor_name`, `autor_rolle`, `impressum`, `datenschutz`, `bilder_an`, `bildquelle`, `bildstil`, `bilder_ordner_hinzufuegen`, `bilder_ordner_entfernen` |
 
 ### Google-Unternehmensprofil ändern
 

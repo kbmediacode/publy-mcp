@@ -21,7 +21,7 @@ Verbinde ChatGPT, Claude, Cursor oder Claude Code mit deinem Arbeitsbereich in [
 | Adresse | `https://auth.publy.ch/functions/v1/mcp`. Den Arbeitsbereich wählst du beim Anmelden. |
 | Anmeldung | OAuth 2.1 mit PKCE (ChatGPT, Claude) oder Zugangsschlüssel als Bearer-Token (Cursor, Claude Code) |
 | Protokollversionen | `2025-11-25`, `2025-06-18`, `2025-03-26` |
-| Werkzeuge | 63, davon 27 für das Google-Unternehmensprofil, siehe [docs/werkzeuge.md](docs/werkzeuge.md) und [tools.json](tools.json) |
+| Werkzeuge | 106, davon 27 für das Google-Unternehmensprofil, siehe [docs/werkzeuge.md](docs/werkzeuge.md) und [tools.json](tools.json) |
 | Anleitung | [publy.ch/docs/mcp/](https://publy.ch/docs/mcp/), für Agenten auch als Markdown: [publy.ch/docs/mcp.md](https://publy.ch/docs/mcp.md) |
 | MCP Apps | Upload-Fenster für Fotos direkt im Chat (`ui://publy/fotos-hochladen`) |
 | Voraussetzung | Arbeitsbereich mit Plan **Local** oder **publy Premium** |
@@ -30,8 +30,10 @@ Verbinde ChatGPT, Claude, Cursor oder Claude Code mit deinem Arbeitsbereich in [
 ## Was der Assistent kann
 
 - **Social Media:** Beitragstexte in der Stimme des Betriebs schreiben, Beiträge mit Bildern oder Video als Entwurf anlegen und auf bis zu acht Kanälen einplanen, auch einen ganzen Monat auf einmal, geplante Beiträge verschieben, ändern und löschen, veröffentlichte Beiträge und ihre Zahlen lesen
-- **KI-Sichtbarkeit:** lesen, wie oft ChatGPT, Perplexity, Gemini und Claude den Betrieb nennen, gemessene Fragen aufnehmen und entfernen, die Zahl der Blogbeiträge im Monat und die Freigabe einstellen
+- **KI-Sichtbarkeit:** lesen, wie oft ChatGPT, Perplexity, Gemini und Claude den Betrieb nennen, gemessene Fragen aufnehmen und entfernen, die Zahl der Blogbeiträge im Monat und die Freigabe einstellen, dazu Ziel, Aussehen und Laufen des Blogs
 - **Google-Unternehmensprofil:** das ganze Profil lesen und pflegen: Beschreibung, Telefon, Website, Kategorien, Öffnungszeiten, Feiertage und weitere Zeiten wie Lieferung, Einzugsgebiet, Eröffnungsdatum, Fotos, Merkmale, Leistungen, Speisekarte und Knöpfe wie «Termin buchen». Dazu Google-Beiträge (Neuigkeit, Event, Angebot) planen, den Profil-Check mit Punktzahl und die Suchbegriffe lesen, Bewertungsantworten ändern und die automatische Antwort einstellen
+- **QR-Codes und Formulare:** gezählte QR-Codes anlegen, umhängen und ihre Scans lesen, Formulare anlegen (auch aus Vorlagen), Texte und Felder ändern, veröffentlichen und ihre Eingänge verwalten
+- **Antworten, Marke und Vor Ort:** Bausteine und Abschlusszeile der Antworten pflegen, das Bewertungs-Widget einstellen, Marke und Betriebswissen samt Prüfliste und Schreibweise pflegen, Baustellen anlegen und Vor-Ort-Texte vorschlagen
 - **Lesen:** was heute offen ist, Kennzahlen, Google-Bewertungen, Kommentare, geplante und veröffentlichte Beiträge, Formularanfragen, Galerie, Betriebswissen, KI-Sichtbarkeit und Blogentwürfe
 - **Fotos im Chat hochladen:** In Claude öffnet sich ein Fenster, du ziehst die Fotos hinein und der Assistent plant sie ein
 - **Eigene Bilder und Videos übernehmen:** Bilder und Videos (MP4 oder MOV), die dein Assistent, ein Bild- oder Video-Werkzeug oder du selbst erstellt hast, lassen sich mit einem Beitrag einplanen, auch als Reel, auf TikTok und auf YouTube
@@ -44,7 +46,7 @@ Kanäle: Instagram, Facebook, LinkedIn, X (Twitter), TikTok, YouTube, Pinterest 
 
 Das betrifft nur den MCP-Zugang. In der App kann publy.ch das alles, siehe [docs/was-publy-macht.md](docs/was-publy-macht.md).
 
-- QR-Codes und Poster anlegen
+- Poster und Vorlagen gestalten und das Bild eines QR-Codes zeichnen (der Server liefert den Kurzlink des Codes)
 - Kanäle oder das Google-Profil verbinden und trennen
 - Plan, Zahlung oder Zugänge ändern
 - Bereits veröffentlichte Social-Media-Beiträge löschen

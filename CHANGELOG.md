@@ -1,5 +1,16 @@
 # Änderungen
 
+## 1.4.0 (2026-11-29)
+
+- 43 neue Werkzeuge, zusammen 106 (37 lesen, 35 entwerfen, 34 veröffentlichen). Jeder Bereich, der für Kunden live ist, lässt sich jetzt über MCP bedienen
+- QR-Codes: `qr_codes_auflisten`, `qr_code_scans`, `qr_code_anlegen`, `qr_code_ziel_aendern`, `qr_code_loeschen`
+- Formulare: `formulare_auflisten`, `formular_lesen`, `formular_anlegen` (auch aus Vorlagen), `formular_texte_aendern`, `formular_aufbau_setzen`, `formular_einstellungen_setzen`, `formular_veroeffentlichen`, `formular_zurueckziehen`, `formular_loeschen`, `formular_eingang_gelesen`, `formular_eingang_loeschen`. Formulare gehören zu publy Premium
+- Antworten und Bewertungen: `antwort_vorgaben`, `baustein_anlegen`, `baustein_aendern`, `baustein_loeschen`, `abschlusszeile_setzen`, `bewertungs_widget`, `bewertungs_widget_einstellen`, `bewertungslink`
+- Marke und Betriebswissen: `marke`, `marke_aendern`, `marke_bild_setzen`, `marke_bild_entfernen`, `betriebsangaben_auflisten`, `betriebsangabe_uebernehmen`, `betriebsangabe_aendern`, `betriebsangabe_verwerfen`, `schreibweise_setzen`, `betrieb_neu_lesen`
+- Vor Ort: `baustellen_auflisten`, `baustelle_anlegen`, `baustelle_aendern`, `baustelle_loeschen`, `vor_ort_text_vorschlagen` (0.1 Credit)
+- Blog: `blog_einstellungen`, `blog_betrieb_einstellen`, `blog_ziel_einstellen`, `blog_aussehen_aendern`
+- `tools.json` nennt je Werkzeug das Recht (`recht`)
+
 ## 1.3.0 (2026-11-29)
 
 - Elf neue Werkzeuge, zusammen 63 (26 lesen, 14 entwerfen, 23 veröffentlichen)

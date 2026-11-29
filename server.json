@@ -3,7 +3,7 @@
   "name": "ch.publy/publy",
   "title": "publy.ch",
   "description": "Social media tool for Swiss firms: 8 channels, Google Business Profile, reviews, AI visibility.",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "websiteUrl": "https://publy.ch",
   "repository": {
     "url": "https://github.com/kbmediacode/publy-mcp",
