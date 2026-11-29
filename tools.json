@@ -410,7 +410,7 @@
     {
       "name": "beitrag_entwurf_anlegen",
       "title": "Beitrag als Entwurf anlegen",
-      "description": "Legt einen Beitrag mit Text und Galeriebildern (bild_ids aus galerie_suchen oder bild_hochladen) als Entwurf im Kalender von publy.ch an. Kostenlos, geht nirgends raus, der Betrieb plant ihn selbst ein.",
+      "description": "Legt einen Beitrag mit Text und Galeriebildern (bild_ids aus galerie_suchen oder bild_hochladen) oder einem Video (video_id aus video_hochladen) als Entwurf im Kalender von publy.ch an. Kostenlos, geht nirgends raus, der Betrieb plant ihn selbst ein.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -441,6 +441,24 @@
               "type": "string"
             },
             "maxItems": 10
+          },
+          "video_id": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Statt bild_ids: ein Video aus video_hochladen (fuer TikTok, YouTube, Reels)"
+          },
+          "youtube_titel": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Nur fuer YouTube: Titel des Videos, sonst der Anfang des Textes"
+          },
+          "youtube_format": {
+            "type": "string",
+            "enum": [
+              "short",
+              "video"
+            ],
+            "description": "Nur fuer YouTube: short (hochkant, bis 3 Minuten, Vorgabe) oder video (normales Video)"
           },
           "termin": {
             "type": "string",
@@ -544,7 +562,7 @@
     {
       "name": "beitrag_planen",
       "title": "Beitrag planen",
-      "description": "Plant einen Beitrag mit Text und Galeriebildern (bild_ids aus galerie_suchen oder bild_hochladen) zu einem Termin auf einen oder mehrere Kanaele. Er geht dann automatisch raus. Termin mindestens 5 Minuten voraus, nie sofort. Nur nach ausdruecklichem Ja des Betriebs.",
+      "description": "Plant einen Beitrag mit Text und Galeriebildern (bild_ids aus galerie_suchen oder bild_hochladen) oder einem Video (video_id aus video_hochladen; YouTube nimmt nur Video) zu einem Termin auf einen oder mehrere Kanaele. Er geht dann automatisch raus. Termin mindestens 5 Minuten voraus, nie sofort. Das Ergebnis enthaelt die id, mit der beitrag_verschieben, beitrag_aendern und beitrag_loeschen arbeiten. Nur nach ausdruecklichem Ja des Betriebs zum genauen Inhalt.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -576,6 +594,24 @@
             },
             "maxItems": 10
           },
+          "video_id": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Statt bild_ids: ein Video aus video_hochladen (fuer TikTok, YouTube, Reels)"
+          },
+          "youtube_titel": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Nur fuer YouTube: Titel des Videos, sonst der Anfang des Textes"
+          },
+          "youtube_format": {
+            "type": "string",
+            "enum": [
+              "short",
+              "video"
+            ],
+            "description": "Nur fuer YouTube: short (hochkant, bis 3 Minuten, Vorgabe) oder video (normales Video)"
+          },
           "termin": {
             "type": "string",
             "description": "ISO 8601 mit Zeitzone, z. B. 2026-12-01T09:00:00+01:00"
@@ -598,7 +634,7 @@
     {
       "name": "beitraege_monat_planen",
       "title": "Mehrere Beitraege planen",
-      "description": "Plant bis zu 31 Beitraege auf einmal, jeder mit Text, Kanaelen, Galeriebildern und Termin. Vorher wird jeder einzelne geprueft; ist einer fehlerhaft, wird keiner geplant. Nur nach ausdruecklichem Ja des Betriebs zum ganzen Plan.",
+      "description": "Plant bis zu 31 Beitraege auf einmal, jeder mit Text, Kanaelen, Galeriebildern (bild_ids) oder einem Video (video_id) und Termin. Vorher wird jeder einzelne geprueft; ist einer fehlerhaft, wird keiner geplant. Hoechstens 3 Beitraege mit Video je Aufruf, weil jedes Video beim Planen abgeholt wird. Nur nach ausdruecklichem Ja des Betriebs zum ganzen Plan.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -636,6 +672,24 @@
                     "type": "string"
                   },
                   "maxItems": 10
+                },
+                "video_id": {
+                  "type": "string",
+                  "maxLength": 300,
+                  "description": "Statt bild_ids: ein Video aus video_hochladen (fuer TikTok, YouTube, Reels)"
+                },
+                "youtube_titel": {
+                  "type": "string",
+                  "maxLength": 100,
+                  "description": "Nur fuer YouTube: Titel des Videos, sonst der Anfang des Textes"
+                },
+                "youtube_format": {
+                  "type": "string",
+                  "enum": [
+                    "short",
+                    "video"
+                  ],
+                  "description": "Nur fuer YouTube: short (hochkant, bis 3 Minuten, Vorgabe) oder video (normales Video)"
                 },
                 "termin": {
                   "type": "string"
@@ -1806,6 +1860,355 @@
             "maxItems": 10
           }
         },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "beitraege_geplant",
+      "title": "Geplante Beitraege",
+      "description": "Geplante, entworfene und fehlgeschlagene Social-Media-Beitraege dieses Arbeitsbereichs, nach Termin sortiert, je mit id, Status, Termin, Kanaelen, Textanfang und Medienart. Die id brauchen beitrag_verschieben, beitrag_aendern und beitrag_loeschen. von und bis als Datum (2026-12-01) oder ISO 8601; ohne von ab 30 Tagen zurueck, ohne bis bis in die Zukunft offen. Veroeffentlichte Beitraege mit Zahlen zeigt beitraege_auflisten, Beitraege im Google-Profil google_beitraege.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "von": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Ab diesem Termin, z. B. 2026-12-01"
+          },
+          "bis": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Bis zu diesem Termin einschliesslich, z. B. 2026-12-31"
+          },
+          "kanal": {
+            "type": "string",
+            "enum": [
+              "instagram",
+              "facebook",
+              "linkedin",
+              "twitter",
+              "tiktok",
+              "youtube",
+              "pinterest",
+              "threads"
+            ],
+            "description": "Nur Beitraege, die auf diesem Kanal laufen"
+          },
+          "anzahl": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 50
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "beitrag_verschieben",
+      "title": "Beitrag verschieben",
+      "description": "Verschiebt einen geplanten Social-Media-Beitrag oder Entwurf (id aus beitraege_geplant) auf einen neuen Termin. Kanaele, Text und Medien bleiben. Termin mindestens 5 Minuten voraus, ISO 8601 mit Zeitzone. Veroeffentlichte Beitraege und Beitraege im Google-Profil gehen nicht. Das Ergebnis nennt den bisherigen Termin. Nur nach ausdruecklichem Ja des Betriebs zum neuen Termin.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "id des Beitrags aus beitraege_geplant (oder aus beitrag_planen, beitraege_monat_planen, beitrag_entwurf_anlegen)"
+          },
+          "termin": {
+            "type": "string",
+            "description": "Neuer Termin, ISO 8601 mit Zeitzone, z. B. 2026-12-01T09:00:00+01:00"
+          }
+        },
+        "required": [
+          "id",
+          "termin"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "beitrag_aendern",
+      "title": "Beitrag aendern",
+      "description": "Aendert Text und/oder Medien eines geplanten Social-Media-Beitrags oder Entwurfs (id aus beitraege_geplant). text ersetzt den Text auf allen Kanaelen des Beitrags; bild_ids (aus galerie_suchen oder bild_hochladen) oder video_id (aus video_hochladen) ersetzen alle bisherigen Medien. Kanaele und Termin bleiben, verschieben geht mit beitrag_verschieben. Veroeffentlichte Beitraege und Beitraege im Google-Profil gehen nicht. Das Ergebnis nennt, was vorher galt. Zeig dem Betrieb vorher den genauen neuen Inhalt; nur nach ausdruecklichem Ja.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "id des Beitrags aus beitraege_geplant (oder aus beitrag_planen, beitraege_monat_planen, beitrag_entwurf_anlegen)"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 5000,
+            "description": "Neuer Text, ersetzt den bisherigen auf allen Kanaelen"
+          },
+          "bild_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10,
+            "description": "Neue Bilder, ersetzen alle bisherigen Medien"
+          },
+          "video_id": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Statt bild_ids: ein Video aus video_hochladen, ersetzt alle bisherigen Medien"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "beitrag_loeschen",
+      "title": "Beitrag loeschen",
+      "description": "Loescht einen geplanten Social-Media-Beitrag, einen Entwurf oder einen fehlgeschlagenen Beitrag (id aus beitraege_geplant); er geht dann nirgends raus. Laesst sich nicht rueckgaengig machen. Das Ergebnis nennt, was vorher galt (Text, Termin, Kanaele, Medien), damit er sich neu planen liesse. Veroeffentlichte Beitraege und Beitraege im Google-Profil gehen nicht. Nur nach ausdruecklichem Ja des Betriebs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "id des Beitrags aus beitraege_geplant (oder aus beitrag_planen, beitraege_monat_planen, beitrag_entwurf_anlegen)"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "video_upload_link",
+      "title": "Upload-Adresse fuer ein Video",
+      "description": "Fuer ein fertiges Video (MP4 oder MOV, bis 190 MB), das lokal liegt: gibt eine Adresse zurueck, an die du die Datei per HTTP PUT schickst (zwei Stunden gueltig), z. B. curl -X PUT -H \"Content-Type: video/mp4\" --data-binary @video.mp4 \"<upload_url>\". Danach video_hochladen mit der upload_id aufrufen, erst dann laesst sich das Video einplanen. publy.ch erzeugt keine Videos.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "typ": {
+            "type": "string",
+            "enum": [
+              "mp4",
+              "mov"
+            ],
+            "description": "Dateityp des Videos"
+          }
+        },
+        "required": [
+          "typ"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "video_hochladen",
+      "title": "Video fuer Beitraege ablegen",
+      "description": "Legt ein fertiges Video (MP4 oder MOV, bis 190 MB) fuer Beitraege bereit und gibt eine video_id zurueck, die beitrag_planen, beitraege_monat_planen, beitrag_entwurf_anlegen und beitrag_aendern statt bild_ids annehmen. Genau eine Quelle: url (oeffentlicher https-Link direkt auf die Videodatei) oder upload_id (nach video_upload_link). Grenzen der Kanaele, geprueft beim Planen: Instagram Reel 3 bis 900 Sekunden hochkant, TikTok 3 bis 600 Sekunden, YouTube Short bis 180 Sekunden hochkant, X bis 140 Sekunden und nur MP4, LinkedIn bis 200 MB. Kostenlos, veroeffentlicht nichts. publy.ch erzeugt keine Videos.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 4000,
+            "description": "Oeffentlicher https-Link direkt auf die Videodatei"
+          },
+          "upload_id": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Aus video_upload_link, nachdem die Datei hochgeladen ist"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "ki_fragen",
+      "title": "Gemessene Fragen",
+      "description": "Die Fragen, mit denen publy.ch die KI-Sichtbarkeit misst (jede aktive einmal im Monat bei ChatGPT, Perplexity, Gemini und Claude), mit Id, Status, Kategorie, Prioritaet und ob der Betrieb in den letzten 35 Tagen genannt wurde. Hoechstens 150 sind aktiv. Die Ids brauchen ki_frage_entfernen und der Abgleich vor ki_frage_hinzufuegen.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "aktiv",
+              "pausiert",
+              "alle"
+            ],
+            "default": "aktiv",
+            "description": "Aktive Fragen (in der Messung), pausierte (im Archiv) oder alle"
+          },
+          "nur_luecken": {
+            "type": "boolean",
+            "description": "Nur Fragen, bei denen der Betrieb gemessen und nicht genannt wurde"
+          },
+          "kategorie": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Etwa problem, comparison, faq, local, how_to, custom (eigene Fragen)"
+          },
+          "suche": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Teil des Wortlauts"
+          },
+          "anzahl": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 50
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ki_frage_hinzufuegen",
+      "title": "Frage in die Messung aufnehmen",
+      "description": "Nimmt eine eigene Frage in die Messung der KI-Sichtbarkeit auf, mit denselben Regeln wie in publy.ch: 10 bis 200 Zeichen, kein Link, nicht der Name des Betriebs, keine Dublette, hoechstens 150 aktive und 30 eigene Fragen. Formuliert wie ein Interessent sie einer KI stellt (\"Welcher Schreiner in Winterthur baut Einbauschraenke?\"). Kostenlos.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "frage": {
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "frage"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ki_frage_entfernen",
+      "title": "Frage aus der Messung nehmen",
+      "description": "Nimmt eine Frage aus der Messung der KI-Sichtbarkeit, wie der Schalter in publy.ch: sie wird pausiert und archiviert, nicht geloescht, und laesst sich in publy.ch wieder einschalten. Die Id liefert ki_fragen.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id aus ki_fragen"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "blog_schlagzahl_setzen",
+      "title": "Schlagzahl des Blogs setzen",
+      "description": "Wie viele Blogbeitraege im Monat erscheinen: 2, 4, 8, 16, 20, 30. Wie \"Blog steuern\" in publy.ch. Senken legt geplante Titel ohne Text ab, die nicht mehr in den Takt passen (das Thema kommt spaeter wieder); geschriebene Entwuerfe bleiben. Erhoehen plant die neuen Tage sofort ein. Mehr Beitraege heisst mehr Veroeffentlichungen unter dem Namen des Betriebs: nur nach ausdruecklichem Ja.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "beitraege_pro_monat": {
+            "type": "integer",
+            "enum": [
+              2,
+              4,
+              8,
+              16,
+              20,
+              30
+            ]
+          }
+        },
+        "required": [
+          "beitraege_pro_monat"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "blog_freigabe_einstellen",
+      "title": "Freigabe der Blogbeitraege einstellen",
+      "description": "Ob jeder Blogbeitrag vor dem Erscheinen freigegeben werden muss. manuell: Entwuerfe warten, bis jemand sie freigibt (in publy.ch oder mit blog_freigeben). automatisch: ein Beitrag, der die Qualitaetspruefung besteht, erscheint an seinem Termin ohne weiteren Klick. Nur nach ausdruecklichem Ja des Betriebs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "freigabe": {
+            "type": "string",
+            "enum": [
+              "manuell",
+              "automatisch"
+            ]
+          }
+        },
+        "required": [
+          "freigabe"
+        ],
         "additionalProperties": false
       },
       "annotations": {

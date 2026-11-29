@@ -1,6 +1,6 @@
 # Werkzeuge
 
-52 Werkzeuge in drei Rechtestufen: 24 zum Lesen, 10 zum Entwerfen, 18 zum Veröffentlichen. Die genauen Namen, Beschreibungen, Eingabeschemata und Annotationen, wie der Server sie bei `tools/list` liefert, stehen in [tools.json](../tools.json). Die Datei wird aus dem Code des Servers erzeugt.
+63 Werkzeuge in drei Rechtestufen: 26 zum Lesen, 14 zum Entwerfen, 23 zum Veröffentlichen. Die genauen Namen, Beschreibungen, Eingabeschemata und Annotationen, wie der Server sie bei `tools/list` liefert, stehen in [tools.json](../tools.json). Die Datei wird aus dem Code des Servers erzeugt. Dieselbe Liste mit Anleitung steht unter [publy.ch/docs/mcp/werkzeuge/](https://publy.ch/docs/mcp/werkzeuge/).
 
 **Credits:** Werkzeuge mit einer Zahl verbrauchen so viele Credits aus dem Monatsguthaben des Arbeitsbereichs. Alle anderen sind kostenlos.
 
@@ -14,10 +14,12 @@
 | `bewertungen_auflisten` | Google-Bewertungen mit Sternen, Text und vorhandener Antwort, auf Wunsch nur unbeantwortete | `nur_offen`, `anzahl` |
 | `kommentare_auflisten` | Kommentare unter den eigenen Beiträgen auf Instagram, Facebook und weiteren Kanälen | `nur_offen`, `anzahl` |
 | `beitraege_auflisten` | Veröffentlichte Beiträge mit Kanal, Datum, Link und gemessenen Zahlen | `tage` |
+| `beitraege_geplant` | Geplante, entworfene und fehlgeschlagene Beiträge mit id, Status, Termin, Kanälen, Textanfang und Medienart. Die id brauchen Verschieben, Ändern und Löschen. | `von`, `bis`, `kanal`, `anzahl` |
 | `anfragen_auflisten` | Anfragen aus den Formularen des Betriebs mit den ausgefüllten Feldern | `tage`, `nur_ungelesen` |
 | `galerie_suchen` | Bilder und Designs aus der Galerie, optional nach einem Wort | `suche`, `anzahl` |
 | `betriebswissen` | Bestätigte Angaben des Betriebs: Firma, Standort, Angebote mit Preisen, Rechtliches, was nie behauptet werden darf | keine |
 | `ki_sichtbarkeit` | Wie oft ChatGPT, Perplexity, Gemini und Claude den Betrieb nennen, bei welchen Fragen er fehlt und wer statt ihm genannt wird | keine |
+| `ki_fragen` | Die gemessenen Fragen mit Id, Status, Kategorie, Priorität und ob der Betrieb in den letzten 35 Tagen genannt wurde | `status`, `nur_luecken`, `kategorie`, `suche`, `anzahl` |
 | `freigaben_offen` | Alles, was auf ein Ja wartet: Blogentwürfe und gespeicherte Antwortentwürfe | keine |
 | `blog_entwurf_lesen` | Voller Text eines Blogbeitrags (Markdown) mit Titel, Meta-Beschreibung, Termin und Status | `id` |
 
@@ -46,7 +48,7 @@ Nichts davon wird öffentlich.
 |---|---|---|---|
 | `beitragstext_vorschlagen` | Social-Media-Text in der Stimme des Betriebs, mit seinem Betriebswissen, optional zu einem Galeriebild | `thema`, `kanaele`, `laenge`, `hashtags`, `bild_id` | 0.1 |
 | `antwort_vorschlagen` | Bis zu drei Antworten auf eine Bewertung oder einen Kommentar. Die erste Fassung liegt danach als Entwurf in der Inbox, gesendet wird nichts. | `quelle`, `id`, `anzahl` | 0.1 |
-| `beitrag_entwurf_anlegen` | Beitrag mit Text und Bildern als Entwurf im Kalender. Der Betrieb plant ihn selbst ein. | `text`, `kanaele`, `bild_ids`, `termin` | keine |
+| `beitrag_entwurf_anlegen` | Beitrag mit Text und Bildern oder einem Video als Entwurf im Kalender. Der Betrieb plant ihn selbst ein. | `text`, `kanaele`, `bild_ids`, `video_id`, `youtube_titel`, `youtube_format`, `termin` | keine |
 | `google_beitrag_entwurf` | Google-Beitrag (Neuigkeit, Event oder Angebot) als Entwurf im Kalender | wie `google_beitrag_planen`, `termin` freiwillig | keine |
 | `blog_nachbessern` | Titel, Meta-Beschreibung und einzelne Textstellen eines Blogentwurfs ändern | `id`, `titel`, `meta_beschreibung`, `ersetzen` | keine |
 | `blog_zurueckweisen` | Blogentwurf mit einer Anmerkung zurückweisen. Der nächste Schreiblauf berücksichtigt sie. | `id`, `anmerkung` | keine |
@@ -54,6 +56,10 @@ Nichts davon wird öffentlich.
 | `fotos_hochladen` | Öffnet im Chat ein Upload-Fenster für bis zu 10 Fotos (JPEG, PNG, WebP, vom Telefon auch HEIC). Die `bild_ids` kommen danach als Nachricht zurück. | `hinweis`, `anzahl` | keine |
 | `bild_hochladen` | Legt ein fertiges Bild in die Galerie, per Link, Base64 oder `upload_id` | `url`, `daten_base64`, `upload_id`, `beschreibung` | keine |
 | `bild_upload_link` | Signierte Adresse für einen HTTP-PUT, zwei Stunden gültig, für grosse oder lokale Dateien | `typ` | keine |
+| `video_upload_link` | Signierte Adresse für ein fertiges Video (MP4 oder MOV, bis 190 MB), zwei Stunden gültig | `typ` | keine |
+| `video_hochladen` | Prüft das Video an den ersten Bytes und gibt eine `video_id` zurück, die die Planungswerkzeuge statt `bild_ids` annehmen | `url`, `upload_id` | keine |
+| `ki_frage_hinzufuegen` | Nimmt eine eigene Frage in die Messung der KI-Sichtbarkeit auf, mit denselben Regeln wie im Tool (höchstens 150 aktive und 30 eigene Fragen) | `frage` | keine |
+| `ki_frage_entfernen` | Nimmt eine Frage aus der Messung. Sie wird archiviert, nicht gelöscht. | `id` | keine |
 
 ## Veröffentlichen
 
@@ -61,8 +67,13 @@ Diese Werkzeuge stellen etwas öffentlich oder ändern es. Der Assistent zeigt v
 
 | Werkzeug | Was es tut | Eingaben |
 |---|---|---|
-| `beitrag_planen` | Plant einen Beitrag mit Text und Bildern auf einen oder mehrere Kanäle, mindestens fünf Minuten im Voraus | `text`, `kanaele`, `bild_ids`, `termin` |
-| `beitraege_monat_planen` | Plant bis zu 31 Beiträge auf einmal. Ist einer fehlerhaft, wird keiner geplant. | `beitraege` |
+| `beitrag_planen` | Plant einen Beitrag mit Text und Bildern oder einem Video auf einen oder mehrere Kanäle, mindestens fünf Minuten im Voraus. YouTube nimmt nur Video. | `text`, `kanaele`, `bild_ids`, `video_id`, `youtube_titel`, `youtube_format`, `termin` |
+| `beitraege_monat_planen` | Plant bis zu 31 Beiträge auf einmal, davon höchstens drei mit Video. Ist einer fehlerhaft, wird keiner geplant. | `beitraege` |
+| `beitrag_verschieben` | Gibt einem geplanten Beitrag oder Entwurf einen neuen Termin. Das Ergebnis nennt den alten. | `id`, `termin` |
+| `beitrag_aendern` | Ersetzt Text oder Medien eines geplanten Beitrags. Das Ergebnis nennt, was vorher galt. | `id`, `text`, `bild_ids`, `video_id` |
+| `beitrag_loeschen` | Löscht einen geplanten, entworfenen oder fehlgeschlagenen Beitrag. Bereits veröffentlichte Beiträge bleiben. | `id` |
+| `blog_schlagzahl_setzen` | Wie viele Blogbeiträge im Monat erscheinen: 2, 4, 8, 16, 20 oder 30 | `beitraege_pro_monat` |
+| `blog_freigabe_einstellen` | Ob jeder Blogbeitrag vor dem Erscheinen freigegeben werden muss (manuell) oder nach bestandener Prüfung von selbst erscheint (automatisch) | `freigabe` |
 | `antwort_senden` | Sendet eine Antwort öffentlich unter eine Google-Bewertung oder einen Kommentar | `quelle`, `id`, `text` |
 | `blog_freigeben` | Gibt einen Blogentwurf frei. Er erscheint am geplanten Termin auf dem Blog des Betriebs. | `id` |
 
@@ -109,6 +120,22 @@ Kanäle für `kanaele`: `instagram`, `facebook`, `linkedin`, `twitter`, `tiktok`
 2. `bewertungen_auflisten` mit `nur_offen`, dann `antwort_vorschlagen`
 3. Der Betrieb liest die Antwort und sagt Ja, dann `antwort_senden`
 4. `fotos_hochladen`, danach `beitragstext_vorschlagen` mit `bild_id`, dann `beitrag_planen`
+
+**Den Plan der Woche anpassen**
+
+1. `beitraege_geplant` mit `von` und `bis`: was steht an, mit welcher id?
+2. `beitrag_verschieben` für einen neuen Termin, `beitrag_aendern` für einen anderen Text oder ein anderes Bild, `beitrag_loeschen`, wenn er nicht mehr raus soll. Jedes Ergebnis nennt, was vorher galt.
+
+**Ein Video als Reel, auf TikTok und YouTube**
+
+1. `video_upload_link`, die Datei per HTTP PUT hochladen, dann `video_hochladen` mit der `upload_id` (oder direkt mit einer `url`)
+2. `beitrag_planen` mit der `video_id`, für YouTube mit `youtube_titel` und `youtube_format` (`short` oder `video`)
+
+**KI-Sichtbarkeit nachschärfen**
+
+1. `ki_sichtbarkeit` und `ki_fragen` mit `nur_luecken`: bei welchen Fragen fehlt der Betrieb?
+2. `ki_frage_hinzufuegen` für eine Frage, die echte Kunden stellen, `ki_frage_entfernen` für eine, die nicht mehr passt
+3. `blog_schlagzahl_setzen`, wenn mehr Beiträge die Lücken schliessen sollen
 
 **Google-Profil in Ordnung bringen**
 

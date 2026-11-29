@@ -21,20 +21,22 @@ Verbinde ChatGPT, Claude, Cursor oder Claude Code mit deinem Arbeitsbereich in [
 | Adresse | `https://auth.publy.ch/functions/v1/mcp`. Den Arbeitsbereich wählst du beim Anmelden. |
 | Anmeldung | OAuth 2.1 mit PKCE (ChatGPT, Claude) oder Zugangsschlüssel als Bearer-Token (Cursor, Claude Code) |
 | Protokollversionen | `2025-11-25`, `2025-06-18`, `2025-03-26` |
-| Werkzeuge | 52, davon 27 für das Google-Unternehmensprofil, siehe [docs/werkzeuge.md](docs/werkzeuge.md) und [tools.json](tools.json) |
+| Werkzeuge | 63, davon 27 für das Google-Unternehmensprofil, siehe [docs/werkzeuge.md](docs/werkzeuge.md) und [tools.json](tools.json) |
+| Anleitung | [publy.ch/docs/mcp/](https://publy.ch/docs/mcp/), für Agenten auch als Markdown: [publy.ch/docs/mcp.md](https://publy.ch/docs/mcp.md) |
 | MCP Apps | Upload-Fenster für Fotos direkt im Chat (`ui://publy/fotos-hochladen`) |
 | Voraussetzung | Arbeitsbereich mit Plan **Local** oder **publy Premium** |
 | Sprache | Deutsch |
 
 ## Was der Assistent kann
 
-- **Social Media:** Beitragstexte in der Stimme des Betriebs schreiben, Beiträge als Entwurf anlegen und auf bis zu acht Kanälen einplanen, auch einen ganzen Monat auf einmal, veröffentlichte Beiträge und ihre Zahlen lesen
+- **Social Media:** Beitragstexte in der Stimme des Betriebs schreiben, Beiträge mit Bildern oder Video als Entwurf anlegen und auf bis zu acht Kanälen einplanen, auch einen ganzen Monat auf einmal, geplante Beiträge verschieben, ändern und löschen, veröffentlichte Beiträge und ihre Zahlen lesen
+- **KI-Sichtbarkeit:** lesen, wie oft ChatGPT, Perplexity, Gemini und Claude den Betrieb nennen, gemessene Fragen aufnehmen und entfernen, die Zahl der Blogbeiträge im Monat und die Freigabe einstellen
 - **Google-Unternehmensprofil:** das ganze Profil lesen und pflegen: Beschreibung, Telefon, Website, Kategorien, Öffnungszeiten, Feiertage und weitere Zeiten wie Lieferung, Einzugsgebiet, Eröffnungsdatum, Fotos, Merkmale, Leistungen, Speisekarte und Knöpfe wie «Termin buchen». Dazu Google-Beiträge (Neuigkeit, Event, Angebot) planen, den Profil-Check mit Punktzahl und die Suchbegriffe lesen, Bewertungsantworten ändern und die automatische Antwort einstellen
-- **Lesen:** was heute offen ist, Kennzahlen, Google-Bewertungen, Kommentare, veröffentlichte Beiträge, Formularanfragen, Galerie, Betriebswissen, KI-Sichtbarkeit und Blogentwürfe
+- **Lesen:** was heute offen ist, Kennzahlen, Google-Bewertungen, Kommentare, geplante und veröffentlichte Beiträge, Formularanfragen, Galerie, Betriebswissen, KI-Sichtbarkeit und Blogentwürfe
 - **Fotos im Chat hochladen:** In Claude öffnet sich ein Fenster, du ziehst die Fotos hinein und der Assistent plant sie ein
-- **Eigene Bilder übernehmen:** Bilder, die dein Assistent oder ein Bild-Werkzeug erstellt hat, landen in deiner Galerie und lassen sich mit einem Beitrag einplanen
+- **Eigene Bilder und Videos übernehmen:** Bilder und Videos (MP4 oder MOV), die dein Assistent, ein Bild- oder Video-Werkzeug oder du selbst erstellt hast, lassen sich mit einem Beitrag einplanen, auch als Reel, auf TikTok und auf YouTube
 - **Entwerfen:** Beitragstexte und Antworten vorschlagen, Beiträge als Entwurf anlegen, Blogentwürfe nachbessern oder zurückweisen, Angaben für das Betriebswissen vorschlagen
-- **Veröffentlichen** (nur mit diesem Recht): Beiträge planen, auch einen ganzen Monat auf einmal, Antworten senden, Blogentwürfe freigeben und das Google-Profil ändern. Der Assistent fragt vorher ausdrücklich nach.
+- **Veröffentlichen** (nur mit diesem Recht): Beiträge planen, auch einen ganzen Monat auf einmal, geplante Beiträge verschieben, ändern und löschen, Antworten senden, Blogentwürfe freigeben, den Blog steuern und das Google-Profil ändern. Der Assistent fragt vorher ausdrücklich nach.
 
 Kanäle: Instagram, Facebook, LinkedIn, X (Twitter), TikTok, YouTube, Pinterest und Threads, je nachdem, was im Arbeitsbereich verbunden ist.
 
@@ -45,11 +47,11 @@ Das betrifft nur den MCP-Zugang. In der App kann publy.ch das alles, siehe [docs
 - QR-Codes und Poster anlegen
 - Kanäle oder das Google-Profil verbinden und trennen
 - Plan, Zahlung oder Zugänge ändern
-- Social-Media-Beiträge löschen
+- Bereits veröffentlichte Social-Media-Beiträge löschen
 - Google-Bewertungen löschen, das kann nur Google
 - Den Geschäftstyp bei Google wechseln oder das Profil dauerhaft schliessen
 
-publy.ch erzeugt über diesen Zugang keine Bilder. Ein fertiges Bild nimmt der Server aber an.
+publy.ch erzeugt über diesen Zugang keine Bilder und keine Videos. Fertige Bilder und Videos nimmt der Server aber an.
 
 ## Verbinden in drei Schritten
 

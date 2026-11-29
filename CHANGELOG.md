@@ -1,5 +1,14 @@
 # Änderungen
 
+## 1.3.0 (2026-11-29)
+
+- Elf neue Werkzeuge, zusammen 63 (26 lesen, 14 entwerfen, 23 veröffentlichen)
+- Geplante Beiträge verwalten: `beitraege_geplant` (Liste mit id), `beitrag_verschieben`, `beitrag_aendern`, `beitrag_loeschen`. Ein Beitrag eines anderen Arbeitsbereichs gilt als unbekannt, auch wenn jemand seine Kennung kennt.
+- Videos: `video_upload_link` und `video_hochladen` (MP4 oder MOV, bis 190 MB). `beitrag_planen`, `beitraege_monat_planen`, `beitrag_entwurf_anlegen` und `beitrag_aendern` nehmen eine `video_id`, YouTube mit `youtube_titel` und `youtube_format`.
+- KI-Sichtbarkeit steuern: `ki_fragen`, `ki_frage_hinzufuegen`, `ki_frage_entfernen`, `blog_schlagzahl_setzen`, `blog_freigabe_einstellen`
+- `antwort_vorschlagen` speichert die erste Fassung jetzt als Entwurf, die Inbox füllt ihr Antwortfeld damit vor. `blog_zurueckweisen` ist freigeschaltet: der nächste Schreiblauf liest die Anmerkung.
+- Anleitung auf publy.ch: [publy.ch/docs/mcp/](https://publy.ch/docs/mcp/), für Agenten als Markdown
+
 ## 1.2.0 (2026-11-27)
 
 - Das ganze Google-Unternehmensprofil: 27 neue Werkzeuge, zusammen 52
