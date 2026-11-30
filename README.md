@@ -94,7 +94,7 @@ Kurzfassung: Ein Zugang gilt für genau einen Arbeitsbereich und lässt sich in 
 - Datenschutz: https://publy.ch/datenschutz
 - AGB: https://publy.ch/agb
 - Impressum: https://publy.ch/impressum
-- Kontakt: hallo@publy.ch
+- Kontakt: team@publy.ch
 
 ## Anbieter
 

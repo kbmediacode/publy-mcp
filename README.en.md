@@ -79,7 +79,7 @@ Each connection is bound to exactly one workspace and can be revoked in publy.ch
 - Privacy policy: https://publy.ch/datenschutz
 - Terms: https://publy.ch/agb
 - Legal notice: https://publy.ch/impressum
-- Contact: hallo@publy.ch
+- Contact: team@publy.ch
 
 ## Provider
 
