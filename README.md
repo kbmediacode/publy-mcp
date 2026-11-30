@@ -21,7 +21,7 @@ Verbinde ChatGPT, Claude, Cursor oder Claude Code mit deinem Arbeitsbereich in [
 | Adresse | `https://auth.publy.ch/functions/v1/mcp`. Den Arbeitsbereich wählst du beim Anmelden. |
 | Anmeldung | OAuth 2.1 mit PKCE (ChatGPT, Claude) oder Zugangsschlüssel als Bearer-Token (Cursor, Claude Code) |
 | Protokollversionen | `2025-11-25`, `2025-06-18`, `2025-03-26` |
-| Werkzeuge | 106, davon 27 für das Google-Unternehmensprofil, siehe [docs/werkzeuge.md](docs/werkzeuge.md) und [tools.json](tools.json) |
+| Werkzeuge | 113, davon 27 für das Google-Unternehmensprofil, siehe [docs/werkzeuge.md](docs/werkzeuge.md) und [tools.json](tools.json) |
 | Anleitung | [publy.ch/docs/mcp/](https://publy.ch/docs/mcp/), für Agenten auch als Markdown: [publy.ch/docs/mcp.md](https://publy.ch/docs/mcp.md) |
 | MCP Apps | Upload-Fenster für Fotos direkt im Chat (`ui://publy/fotos-hochladen`) |
 | Voraussetzung | Arbeitsbereich mit Plan **Local** oder **publy Premium** |

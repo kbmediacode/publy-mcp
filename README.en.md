@@ -19,7 +19,7 @@ Connect ChatGPT, Claude, Cursor or Claude Code to your [publy.ch](https://publy.
 | Endpoint | `https://auth.publy.ch/functions/v1/mcp`. You choose the workspace when signing in. |
 | Auth | OAuth 2.1 with PKCE (ChatGPT, Claude) or an access key as bearer token (Cursor, Claude Code) |
 | Protocol versions | `2025-11-25`, `2025-06-18`, `2025-03-26` |
-| Tools | 106, 27 of them for the Google Business Profile, see [docs/werkzeuge.md](docs/werkzeuge.md) and [tools.json](tools.json) |
+| Tools | 113, 27 of them for the Google Business Profile, see [docs/werkzeuge.md](docs/werkzeuge.md) and [tools.json](tools.json) |
 | Guide | [publy.ch/docs/mcp/en/](https://publy.ch/docs/mcp/en/), for agents also as Markdown: [publy.ch/docs/mcp/en.md](https://publy.ch/docs/mcp/en.md) |
 | MCP Apps | In-chat photo upload window (`ui://publy/fotos-hochladen`) |
 | Requirement | Workspace on the **Local** or **publy Premium** plan |

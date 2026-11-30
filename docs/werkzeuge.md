@@ -1,6 +1,6 @@
 # Werkzeuge
 
-106 Werkzeuge in drei Rechtestufen: 37 zum Lesen, 35 zum Entwerfen, 34 zum Veröffentlichen. Die genauen Namen, Beschreibungen, Eingabeschemata und Annotationen, wie der Server sie bei `tools/list` liefert, stehen in [tools.json](../tools.json). Die Datei wird aus dem Code des Servers erzeugt. Dieselbe Liste mit Anleitung steht unter [publy.ch/docs/mcp/werkzeuge/](https://publy.ch/docs/mcp/werkzeuge/).
+113 Werkzeuge in drei Rechtestufen: 40 zum Lesen, 35 zum Entwerfen, 38 zum Veröffentlichen. Die genauen Namen, Beschreibungen, Eingabeschemata und Annotationen, wie der Server sie bei `tools/list` liefert, stehen in [tools.json](../tools.json). Die Datei wird aus dem Code des Servers erzeugt. Dieselbe Liste mit Anleitung steht unter [publy.ch/docs/mcp/werkzeuge/](https://publy.ch/docs/mcp/werkzeuge/).
 
 **Credits:** Werkzeuge mit einer Zahl verbrauchen so viele Credits aus dem Monatsguthaben des Arbeitsbereichs. Alle anderen sind kostenlos.
 
@@ -38,6 +38,16 @@
 | `marke` | Die Gestaltung der Marke wie unter Marke, Gestaltung in publy.ch: Name, Kurzbeschreibung, Website, Farben, Schriften, Eckenradius, Logo und Icon (mit allen hinterlegten zur Auswahl), Medien-Galerie und Produktfotos. | keine |
 | `baustellen_auflisten` | Die Baustellen aus Vor Ort, je mit Id, Name, Adresse, Chip (die Strasse) und Ort. | keine |
 | `blog_einstellungen` | Der Reiter Einstellungen der KI-Sichtbarkeit: ob der Blog läuft, Schlagzahl, Freigabe, wo die Beiträge erscheinen (Ziel, Adresse, verbundenes System ohne Zugangsdaten) und das Aussehen des Blogs (Erscheinungsbild, Titel, Farben, Form, Logo, Autor, Impressum, Bilder und Bildordner). | keine |
+
+### Website lesen
+
+Die Website, die publy.ch für den Betrieb hostet (Konto, Hosting, ab Local). Genau eine je Arbeitsbereich.
+
+| Werkzeug | Was es tut | Eingaben |
+|---|---|---|
+| `website` | Adresse, Zustand (keine Website, Entwurf, online, offline), eigene Domain mit ihrem Stand, letzte Veröffentlichung und die Dateien der veröffentlichten Fassung | keine |
+| `website_datei_lesen` | Der Text einer Datei der Website (HTML, CSS, JavaScript und andere Textdateien), ohne Pfad die Startseite | `pfad` |
+| `website_domain_pruefen` | Fragt nach, ob die eigene Domain schon auf publy.ch zeigt, und nennt sonst die fehlenden DNS-Einträge | keine |
 
 ### Google-Unternehmensprofil lesen
 
@@ -134,6 +144,17 @@ Diese Werkzeuge stellen etwas öffentlich oder ändern es. Der Assistent zeigt v
 | `blog_betrieb_einstellen` | Lässt die KI-Sichtbarkeit laufen (tägliche Messung, Plan, Schreiben und Veröffentlichen der Blogbeiträge) oder hält sie an, wie der Schalter in den Einstellungen. | `betrieb` |
 | `blog_ziel_einstellen` | Wo die Blogbeiträge erscheinen, wie "Ziel der Beiträge" in den Einstellungen: subdomain (der Blog, den publy.ch ausliefert) oder verbindung (das schon verbundene System des Betriebs, etwa WordPress, Shopify oder ein Repo; die Verbindung bleibt beim Wechsel bestehen). | `ziel`, `modus` |
 | `blog_aussehen_aendern` | Ändert das Aussehen des Blogs wie der Kasten Aussehen in den Einstellungen der KI-Sichtbarkeit: Erscheinungsbild (website: Farben und Schrift der eigenen Website, publy: schlicht), Titel, Untertitel, Link zur Website, Farben (Hex), Übersicht, Ecken, Logo und Symbol (bild_id aus der Galerie, marke für das Logo der Marke, leer entfernt), Autor, Impressum- und Datenschutz-Adresse, Bilder an oder aus, Bildquelle (erzeugen oder eigene), Bildstil und der eigene Bildordner. | `erscheinungsbild`, `titel`, `untertitel`, `link_zur_website`, `farben`, `uebersicht`, `ecken`, `logo`, `symbol`, `autor_name`, `autor_rolle`, `impressum`, `datenschutz`, `bilder_an`, `bildquelle`, `bildstil`, `bilder_ordner_hinzufuegen`, `bilder_ordner_entfernen` |
+
+### Website veröffentlichen
+
+| Werkzeug | Was es tut | Eingaben |
+|---|---|---|
+| `website_hochladen` | Lädt Dateien auf die Website und veröffentlicht sie sofort. Je Datei Text (`inhalt`), eine https-Adresse (`url`) oder ein Bild aus der Galerie (`bild_id`). `ersetzen` macht aus den Dateien die ganze Website, `ergaenzen` baut auf der veröffentlichten Fassung auf und kann Pfade entfernen. Höchstens 50 Dateien je Aufruf | `dateien`, `modus`, `entfernen` |
+| `website_status_setzen` | Schaltet die Website online oder offline. Offline bleiben Dateien und Domain erhalten | `status` |
+| `website_domain_verbinden` | Hängt die eigene Domain an und liefert die DNS-Einträge für den Domain-Anbieter. Bis sie wirken, bleibt die Website unter gopubly.ch erreichbar | `domain`, `uebernehmen` |
+| `website_domain_entfernen` | Löst die eigene Domain. Die Website steht danach nur noch unter gopubly.ch | keine |
+
+Unter gopubly.ch erscheint eine Website nicht bei Google. Dafür braucht sie die eigene Domain.
 
 ### Google-Unternehmensprofil ändern
 
