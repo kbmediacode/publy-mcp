@@ -151,7 +151,7 @@ Diese Werkzeuge stellen etwas öffentlich oder ändern es. Der Assistent zeigt v
 |---|---|---|
 | `website_hochladen` | Lädt Dateien auf die Website und veröffentlicht sie sofort. Je Datei Text (`inhalt`), eine https-Adresse (`url`) oder ein Bild aus der Galerie (`bild_id`). `ersetzen` macht aus den Dateien die ganze Website, `ergaenzen` baut auf der veröffentlichten Fassung auf und kann Pfade entfernen. Höchstens 50 Dateien je Aufruf | `dateien`, `modus`, `entfernen` |
 | `website_status_setzen` | Schaltet die Website online oder offline. Offline bleiben Dateien und Domain erhalten | `status` |
-| `website_domain_verbinden` | Hängt die eigene Domain an und liefert die DNS-Einträge für den Domain-Anbieter. Bis sie wirken, bleibt die Website unter gopubly.ch erreichbar | `domain`, `uebernehmen` |
+| `website_domain_verbinden` | Hängt die eigene Domain an und liefert die DNS-Einträge für den Domain-Anbieter. Bei einer Domain ohne www (kastenwerk.ch) wird www.kastenwerk.ch mit angemeldet und leitet auf die Hauptadresse weiter, ihr CNAME steht in denselben Einträgen. Bis sie wirken, bleibt die Website unter gopubly.ch erreichbar | `domain`, `uebernehmen` |
 | `website_domain_entfernen` | Löst die eigene Domain. Die Website steht danach nur noch unter gopubly.ch | keine |
 
 Unter gopubly.ch erscheint eine Website nicht bei Google. Dafür braucht sie die eigene Domain.

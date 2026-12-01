@@ -4600,7 +4600,7 @@
     {
       "name": "website_domain_verbinden",
       "title": "Eigene Domain verbinden",
-      "description": "Haengt die eigene Domain des Betriebs an die Website, etwa kastenwerk.ch oder www.kastenwerk.ch, wie \"Domain verbinden\" im Konto unter Hosting. Liefert die DNS-Eintraege, die der Betrieb bei seinem Domain-Anbieter setzen muss; bis sie wirken, bleibt die Website unter gopubly.ch erreichbar. Haengt schon eine andere Domain an der Website, zuerst website_domain_entfernen. Haengt die Domain noch an einem anderen Projekt bei unserem Hosting (etwa einem alten Blog), meldet das Werkzeug das; mit uebernehmen true wird sie hierher geholt. Nur nach ausdruecklichem Ja des Betriebs zu genau dieser Domain.",
+      "description": "Haengt die eigene Domain des Betriebs an die Website, etwa kastenwerk.ch oder www.kastenwerk.ch, wie \"Domain verbinden\" im Konto unter Hosting. Liefert die DNS-Eintraege, die der Betrieb bei seinem Domain-Anbieter setzen muss; bis sie wirken, bleibt die Website unter gopubly.ch erreichbar. Bei einer Domain ohne www (kastenwerk.ch) wird www.kastenwerk.ch automatisch mit angemeldet und leitet auf die Hauptadresse weiter; ihr CNAME steht in denselben DNS-Eintraegen. Haengt schon eine andere Domain an der Website, zuerst website_domain_entfernen. Haengt die Domain noch an einem anderen Projekt bei unserem Hosting (etwa einem alten Blog), meldet das Werkzeug das; mit uebernehmen true wird sie hierher geholt. Nur nach ausdruecklichem Ja des Betriebs zu genau dieser Domain.",
       "recht": "veroeffentlichen",
       "inputSchema": {
         "type": "object",
