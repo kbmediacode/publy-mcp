@@ -2,6 +2,7 @@
 
 ## 1.5.0 (2026-11-30)
 
+- Nachtrag am 2026-12-03, ohne neue Werkzeuge: die Domain gilt in beiden Formen. Wer www.kastenwerk.ch verbindet, bekommt kastenwerk.ch als Weiterleitung dazu (A-Eintrag), wer kastenwerk.ch verbindet, wie bisher www.kastenwerk.ch (CNAME). `website_domain_pruefen` holt eine fehlende zweite Form beim Hosting nach. `website_domain_verbinden` und `website_domain_pruefen` liefern `anleitung`, die DNS-Einträge als Text zum Weitergeben an den Domain-Anbieter, derselbe Text wie "Anleitung kopieren" im Tool
 - Nachtrag am 2026-12-01, ohne neue Werkzeuge: `website_domain_verbinden` meldet bei einer Domain ohne www die www-Adresse mit an und leitet sie auf die Hauptadresse weiter. Ihr CNAME steht in denselben DNS-Einträgen. Hängt die www-Adresse noch an einem anderen Projekt, sagt das Werkzeug es, und `uebernehmen` holt sie mit
 - Sieben neue Werkzeuge, zusammen 113 (40 lesen, 35 entwerfen, 38 veröffentlichen)
 - Website hosten: publy.ch hostet ab dem Plan Local eine Website je Arbeitsbereich (im Tool unter Konto, Hosting). Lesen: `website`, `website_datei_lesen`, `website_domain_pruefen`. Veröffentlichen: `website_hochladen` (Text, https-Adresse oder Galeriebild, ganze Website ersetzen oder einzelne Dateien ergänzen und entfernen), `website_status_setzen` (online oder offline), `website_domain_verbinden` (mit den DNS-Einträgen für den Domain-Anbieter), `website_domain_entfernen`
