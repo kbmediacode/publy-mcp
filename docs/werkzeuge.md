@@ -18,7 +18,7 @@
 | `anfragen_auflisten` | Anfragen aus den Formularen des Betriebs mit den ausgefüllten Feldern | `tage`, `nur_ungelesen` |
 | `galerie_suchen` | Bilder und Designs aus der Galerie, optional nach einem Wort | `suche`, `anzahl` |
 | `betriebswissen` | Bestätigte Angaben des Betriebs: Firma, Standort, Angebote mit Preisen, Rechtliches, was nie behauptet werden darf | keine |
-| `ki_sichtbarkeit` | Wie oft ChatGPT, Perplexity, Gemini und Claude den Betrieb nennen, bei welchen Fragen er fehlt und wer statt ihm genannt wird | keine |
+| `ki_sichtbarkeit` | Wie oft ChatGPT, Perplexity, Gemini und Claude den Betrieb nennen, bei welchen Fragen er fehlt und wer statt ihm genannt wird. Ist die KI-Sichtbarkeit nicht eingerichtet, kommt das Ergebnis des einmaligen Vorchecks aus dem Audit mit (`audit`), falls es eines gibt | keine |
 | `ki_fragen` | Die gemessenen Fragen mit Id, Status, Kategorie, Priorität und ob der Betrieb in den letzten 35 Tagen genannt wurde | `status`, `nur_luecken`, `kategorie`, `suche`, `anzahl` |
 | `freigaben_offen` | Alles, was auf ein Ja wartet: Blogentwürfe und gespeicherte Antwortentwürfe | keine |
 | `blog_entwurf_lesen` | Voller Text eines Blogbeitrags (Markdown) mit Titel, Meta-Beschreibung, Termin und Status | `id` |
@@ -29,7 +29,7 @@
 |---|---|---|
 | `qr_codes_auflisten` | Die gezählten QR-Codes des Betriebs (Studio, QR-Codes), der dringendste zuerst: Name, Ziel, Kurzlink, Scans gesamt und in den letzten 30 Tagen und das Zustandswort (Nie gescannt, Eingeschlafen, Rückläufig, Neu, Aktiv) mit Erklärung. | keine |
 | `qr_code_scans` | Die Scans je Tag (Zürcher Kalendertage) für einen QR-Code oder, ohne id, für alle Codes zusammen, mit Summe und bestem Tag. | `id`, `tage` |
-| `formulare_auflisten` | Die Formulare des Betriebs (Studio, Formulare) mit Id, Status (online oder entwurf), öffentlicher Adresse auf gopubly.ch, Zahl der Eingänge und ungelesenen, letztem Eingang und Zahl der Felder, dazu die sechs Vorlagen für formular_anlegen. | keine |
+| `formulare_auflisten` | Die Formulare des Betriebs (Studio, Formulare) mit Id, Status (online oder entwurf), öffentlicher Adresse auf gopubly.ch, Zahl der Eingänge und ungelesenen, letztem Eingang und Zahl der Felder, dazu die sechs Vorlagen für formular_anlegen. Formulare gehören zu Local und publy Premium. | keine |
 | `formular_lesen` | Ein Formular vollständig: Texte, Schritte mit Feldern (in der Form, die formular_aufbau_setzen nimmt), Regeln des Reiters Logik, Benachrichtigung, Weiterleitung, Status und Adresse. | `id` |
 | `antwort_vorgaben` | Die Bausteine (feste Sätze, die der Betrieb im Antwortfeld mit einem Klick einsetzt) und die Abschlusszeile unter jeder Antwort, wie in publy.ch unter "Bausteine und Abschlusszeile". | keine |
 | `bewertungs_widget` | Das Bewertungs-Widget für die eigene Website, wie im Reiter Widget unter Bewertungen: ein oder aus, ab wie vielen Sternen, wie viele Bewertungen es zeigt, die ganze Gestaltung (Layout, Farben, Schrift, Ecken, Inhalt), die öffentliche Adresse und beide Einbaucodes (mit Script oder als reiner iframe). | keine |

@@ -2,6 +2,7 @@
 
 ## 1.5.0 (2026-11-30)
 
+- Nachtrag am 2026-12-05, ohne neue Werkzeuge: Formulare gehören jetzt zu Local und publy Premium (vorher nur publy Premium). Die Formular-Werkzeuge funktionieren damit in jedem Arbeitsbereich, der den MCP nutzen darf. `ki_sichtbarkeit` liefert in einem Arbeitsbereich ohne eingerichtete KI-Sichtbarkeit das Ergebnis des einmaligen Vorchecks aus dem Audit auf publy.ch/start als `audit` (Datum, Domain, wie oft genannt, wie viele Antworten geprüft, bei welcher KI nicht genannt)
 - Nachtrag am 2026-12-03, ohne neue Werkzeuge: die Domain gilt in beiden Formen. Wer www.kastenwerk.ch verbindet, bekommt kastenwerk.ch als Weiterleitung dazu (A-Eintrag), wer kastenwerk.ch verbindet, wie bisher www.kastenwerk.ch (CNAME). `website_domain_pruefen` holt eine fehlende zweite Form beim Hosting nach. `website_domain_verbinden` und `website_domain_pruefen` liefern `anleitung`, die DNS-Einträge als Text zum Weitergeben an den Domain-Anbieter, derselbe Text wie "Anleitung kopieren" im Tool
 - Nachtrag am 2026-12-01, ohne neue Werkzeuge: `website_domain_verbinden` meldet bei einer Domain ohne www die www-Adresse mit an und leitet sie auf die Hauptadresse weiter. Ihr CNAME steht in denselben DNS-Einträgen. Hängt die www-Adresse noch an einem anderen Projekt, sagt das Werkzeug es, und `uebernehmen` holt sie mit
 - Sieben neue Werkzeuge, zusammen 113 (40 lesen, 35 entwerfen, 38 veröffentlichen)

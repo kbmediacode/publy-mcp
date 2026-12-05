@@ -313,7 +313,7 @@
     {
       "name": "ki_sichtbarkeit",
       "title": "KI-Sichtbarkeit",
-      "description": "Wie oft ChatGPT, Perplexity, Gemini und Claude den Betrieb nennen (letzte 30 Tage), je Assistent, dazu die wichtigsten Fragen, bei denen er fehlt, und wer statt ihm genannt wird.",
+      "description": "Wie oft ChatGPT, Perplexity, Gemini und Claude den Betrieb nennen (letzte 30 Tage), je Assistent, dazu die wichtigsten Fragen, bei denen er fehlt, und wer statt ihm genannt wird. Ist die KI-Sichtbarkeit nicht eingerichtet, kommt das Ergebnis des einmaligen Vorchecks aus dem Audit mit, falls es eines gibt.",
       "recht": "lesen",
       "inputSchema": {
         "type": "object",
@@ -2423,7 +2423,7 @@
     {
       "name": "formulare_auflisten",
       "title": "Formulare",
-      "description": "Die Formulare des Betriebs (Studio, Formulare) mit Id, Status (online oder entwurf), oeffentlicher Adresse auf gopubly.ch, Zahl der Eingaenge und ungelesenen, letztem Eingang und Zahl der Felder, dazu die sechs Vorlagen fuer formular_anlegen. Die Eingaenge selbst liest anfragen_auflisten. Gehoert zu publy Premium.",
+      "description": "Die Formulare des Betriebs (Studio, Formulare) mit Id, Status (online oder entwurf), oeffentlicher Adresse auf gopubly.ch, Zahl der Eingaenge und ungelesenen, letztem Eingang und Zahl der Felder, dazu die sechs Vorlagen fuer formular_anlegen. Die Eingaenge selbst liest anfragen_auflisten. Gehört zu Local und publy Premium.",
       "recht": "lesen",
       "inputSchema": {
         "type": "object",
