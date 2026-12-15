@@ -16,7 +16,7 @@
 | `beitraege_auflisten` | Veröffentlichte Beiträge mit Kanal, Datum, Link und gemessenen Zahlen | `tage` |
 | `beitraege_geplant` | Geplante, entworfene und fehlgeschlagene Beiträge mit id, Status, Termin, Kanälen, Textanfang und Medienart. Die id brauchen Verschieben, Ändern und Löschen. | `von`, `bis`, `kanal`, `anzahl` |
 | `anfragen_auflisten` | Anfragen aus den Formularen des Betriebs mit den ausgefüllten Feldern | `tage`, `nur_ungelesen` |
-| `galerie_suchen` | Bilder und Designs aus der Galerie, optional nach einem Wort | `suche`, `anzahl` |
+| `galerie_suchen` | Bilder und Designs aus der Galerie, optional nach einem Wort. Ein Karussell kommt immer ganz, seine Blätter stehen zusammen und in ihrer Reihenfolge (`karussell.blatt`, Blatt 1 ist das Deckblatt). `karussells` nennt je Karussell die `bild_ids` in der Reihenfolge zum Planen | `suche`, `anzahl` |
 | `betriebswissen` | Bestätigte Angaben des Betriebs: Firma, Standort, Angebote mit Preisen, Rechtliches, was nie behauptet werden darf | keine |
 | `ki_sichtbarkeit` | Wie oft ChatGPT, Perplexity, Gemini und Claude den Betrieb nennen, bei welchen Fragen er fehlt und wer statt ihm genannt wird. Ist die KI-Sichtbarkeit nicht eingerichtet, kommt das Ergebnis des einmaligen Vorchecks aus dem Audit mit (`audit`), falls es eines gibt | keine |
 | `ki_fragen` | Die gemessenen Fragen mit Id, Status, Kategorie, Priorität und ob der Betrieb in den letzten 35 Tagen genannt wurde | `status`, `nur_luecken`, `kategorie`, `suche`, `anzahl` |
@@ -79,8 +79,8 @@ Nichts davon wird öffentlich.
 | `blog_nachbessern` | Titel, Meta-Beschreibung und einzelne Textstellen eines Blogentwurfs ändern. War er schon freigegeben, wird er wieder Entwurf und braucht eine neue Freigabe. | `id`, `titel`, `meta_beschreibung`, `ersetzen` | keine |
 | `blog_zurueckweisen` | Blogentwurf mit einer Anmerkung zurückweisen. Der nächste Schreiblauf berücksichtigt sie. | `id`, `anmerkung` | keine |
 | `betriebsangabe_vorschlagen` | Eine Angabe für das Betriebswissen vorschlagen. Sie gilt erst, wenn der Betrieb sie bestätigt. | `gruppe`, `schluessel`, `titel`, `wert`, `preis` | keine |
-| `fotos_hochladen` | Öffnet im Chat ein Upload-Fenster für bis zu 10 Fotos (JPEG, PNG, WebP, vom Telefon auch HEIC). Die `bild_ids` kommen danach als Nachricht zurück. | `hinweis`, `anzahl` | keine |
-| `bild_hochladen` | Legt ein fertiges Bild in die Galerie, per Link, Base64 oder `upload_id` | `url`, `daten_base64`, `upload_id`, `beschreibung` | keine |
+| `fotos_hochladen` | Öffnet im Chat ein Upload-Fenster für bis zu 10 Fotos (JPEG, PNG, WebP, vom Telefon auch HEIC). Die Fotos stehen nach Dateiname und tragen ihre Nummer. Die `bild_ids` kommen danach in dieser Reihenfolge als Nachricht zurück. | `hinweis`, `anzahl` | keine |
+| `bild_hochladen` | Legt ein fertiges Bild in die Galerie, per Link, Base64 oder `upload_id`. Ein Karussellblatt bekommt `karussell` (derselbe Name für alle Blätter) und `blatt` (1 ist das Deckblatt), dann steht das Karussell in der Galerie zusammen und in seiner Reihenfolge | `url`, `daten_base64`, `upload_id`, `beschreibung`, `karussell`, `blatt` | keine |
 | `bild_upload_link` | Signierte Adresse für einen HTTP-PUT, zwei Stunden gültig, für grosse oder lokale Dateien | `typ` | keine |
 | `video_upload_link` | Signierte Adresse für ein fertiges Video (MP4 oder MOV, bis 190 MB), zwei Stunden gültig | `typ` | keine |
 | `video_hochladen` | Prüft das Video an den ersten Bytes und gibt eine `video_id` zurück, die die Planungswerkzeuge statt `bild_ids` annehmen | `url`, `upload_id` | keine |
@@ -119,7 +119,7 @@ Diese Werkzeuge stellen etwas öffentlich oder ändern es. Der Assistent zeigt v
 
 | Werkzeug | Was es tut | Eingaben |
 |---|---|---|
-| `beitrag_planen` | Plant einen Beitrag mit Text und Bildern oder einem Video auf einen oder mehrere Kanäle, mindestens fünf Minuten im Voraus. YouTube nimmt nur Video. | `text`, `kanaele`, `bild_ids`, `video_id`, `youtube_titel`, `youtube_format`, `termin` |
+| `beitrag_planen` | Plant einen Beitrag mit Text und Bildern oder einem Video auf einen oder mehrere Kanäle, mindestens fünf Minuten im Voraus. YouTube nimmt nur Video. Die Reihenfolge von `bild_ids` ist die Reihenfolge im Karussell. | `text`, `kanaele`, `bild_ids`, `video_id`, `youtube_titel`, `youtube_format`, `termin` |
 | `beitraege_monat_planen` | Plant bis zu 31 Beiträge auf einmal, davon höchstens drei mit Video. Ist einer fehlerhaft, wird keiner geplant. | `beitraege` |
 | `beitrag_verschieben` | Gibt einem geplanten Beitrag oder Entwurf einen neuen Termin. Das Ergebnis nennt den alten. | `id`, `termin` |
 | `beitrag_aendern` | Ersetzt Text oder Medien eines geplanten Beitrags. Das Ergebnis nennt, was vorher galt. | `id`, `text`, `bild_ids`, `video_id` |
@@ -204,6 +204,11 @@ Kanäle für `kanaele`: `instagram`, `facebook`, `linkedin`, `twitter`, `tiktok`
 
 1. `beitraege_geplant` mit `von` und `bis`: was steht an, mit welcher id?
 2. `beitrag_verschieben` für einen neuen Termin, `beitrag_aendern` für einen anderen Text oder ein anderes Bild, `beitrag_loeschen`, wenn er nicht mehr raus soll. Jedes Ergebnis nennt, was vorher galt.
+
+**Ein Karussell aus der Galerie planen**
+
+1. Neue Blätter mit `bild_hochladen` und `karussell` plus `blatt` ablegen, dann steht das Karussell in der Galerie zusammen. `galerie_suchen` zeigt es ganz und in seiner Reihenfolge
+2. `beitrag_planen` mit `bild_ids` genau aus `karussells[].bild_ids`, nicht umstellen
 
 **Ein Video als Reel, auf TikTok und YouTube**
 

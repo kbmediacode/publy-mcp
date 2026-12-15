@@ -91,7 +91,7 @@
     {
       "name": "galerie_suchen",
       "title": "Galerie",
-      "description": "Bilder und Designs aus der Galerie des Arbeitsbereichs, neueste zuerst, mit Bild-Link und Text. Optional nach einem Wort im Text suchen.",
+      "description": "Bilder und Designs aus der Galerie des Arbeitsbereichs, neueste zuerst, mit Bild-Link und Text. Optional nach einem Wort im Text suchen. Ein Karussell kommt immer ganz: seine Blaetter stehen zusammen und in ihrer Reihenfolge (karussell.blatt, Blatt 1 ist das Deckblatt). Um ein Karussell zu planen, die bild_ids genau so aus karussells[].bild_ids uebernehmen, nicht in der Reihenfolge der Liste umstellen.",
       "recht": "lesen",
       "inputSchema": {
         "type": "object",
@@ -457,7 +457,8 @@
             "items": {
               "type": "string"
             },
-            "maxItems": 10
+            "maxItems": 10,
+            "description": "Galeriebilder in der Reihenfolge, in der sie im Beitrag stehen; bei einem Karussell ist das erste das Deckblatt. Ein Karussell aus der Galerie: karussells[].bild_ids aus galerie_suchen unveraendert uebernehmen."
           },
           "video_id": {
             "type": "string",
@@ -612,7 +613,8 @@
             "items": {
               "type": "string"
             },
-            "maxItems": 10
+            "maxItems": 10,
+            "description": "Galeriebilder in der Reihenfolge, in der sie im Beitrag stehen; bei einem Karussell ist das erste das Deckblatt. Ein Karussell aus der Galerie: karussells[].bild_ids aus galerie_suchen unveraendert uebernehmen."
           },
           "video_id": {
             "type": "string",
@@ -692,7 +694,8 @@
                   "items": {
                     "type": "string"
                   },
-                  "maxItems": 10
+                  "maxItems": 10,
+                  "description": "Galeriebilder in der Reihenfolge, in der sie im Beitrag stehen; bei einem Karussell ist das erste das Deckblatt. Ein Karussell aus der Galerie: karussells[].bild_ids aus galerie_suchen unveraendert uebernehmen."
                 },
                 "video_id": {
                   "type": "string",
@@ -812,7 +815,7 @@
     {
       "name": "bild_hochladen",
       "title": "Bild in die Galerie legen",
-      "description": "Legt ein fertiges Bild (JPEG, PNG oder WebP, bis 10 MB) in die Galerie von publy.ch, etwa eines, das du oder ein Bild-Werkzeug gerade erstellt hat. Genau eine Quelle angeben: url (oeffentlicher https-Link auf das Bild), daten_base64 (kleine Bilder bis 6 MB, auch als data:-URL) oder upload_id (nach bild_upload_link). Gibt eine bild_id zurueck, die beitrag_planen, beitraege_monat_planen und beitrag_entwurf_anlegen unter bild_ids annehmen. Kostenlos, veroeffentlicht nichts.",
+      "description": "Legt ein fertiges Bild (JPEG, PNG oder WebP, bis 10 MB) in die Galerie von publy.ch, etwa eines, das du oder ein Bild-Werkzeug gerade erstellt hat. Genau eine Quelle angeben: url (oeffentlicher https-Link auf das Bild), daten_base64 (kleine Bilder bis 6 MB, auch als data:-URL) oder upload_id (nach bild_upload_link). Gibt eine bild_id zurueck, die beitrag_planen, beitraege_monat_planen und beitrag_entwurf_anlegen unter bild_ids annehmen. Kostenlos, veroeffentlicht nichts. Gehoert das Bild zu einem Karussell, karussell (derselbe Name fuer alle Blaetter) und blatt (1 ist das Deckblatt) mitgeben: dann steht das Karussell in der Galerie und in galerie_suchen zusammen und in seiner Reihenfolge.",
       "recht": "entwerfen",
       "inputSchema": {
         "type": "object",
@@ -835,6 +838,17 @@
             "type": "string",
             "maxLength": 500,
             "description": "Kurz, was zu sehen ist. Erscheint in der Galerie und hilft beim Wiederfinden."
+          },
+          "karussell": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Nur fuer Karussellblaetter: ein Name, der fuer alle Blaetter desselben Karussells gleich ist, etwa Thema und Datum. Zusammen mit blatt."
+          },
+          "blatt": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Nur fuer Karussellblaetter: Position im Karussell, 1 ist das Deckblatt. Zusammen mit karussell."
           }
         },
         "additionalProperties": false
@@ -2025,7 +2039,7 @@
               "type": "string"
             },
             "maxItems": 10,
-            "description": "Neue Bilder, ersetzen alle bisherigen Medien"
+            "description": "Neue Bilder, ersetzen alle bisherigen Medien. Galeriebilder in der Reihenfolge, in der sie im Beitrag stehen; bei einem Karussell ist das erste das Deckblatt. Ein Karussell aus der Galerie: karussells[].bild_ids aus galerie_suchen unveraendert uebernehmen."
           },
           "video_id": {
             "type": "string",
