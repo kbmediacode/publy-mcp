@@ -4291,7 +4291,7 @@
     {
       "name": "blog_ziel_einstellen",
       "title": "Ziel der Blogbeitraege einstellen",
-      "description": "Wo die Blogbeitraege erscheinen, wie \"Ziel der Beitraege\" in den Einstellungen: subdomain (der Blog, den publy.ch ausliefert) oder verbindung (das schon verbundene System des Betriebs, etwa WordPress, Shopify oder ein Repo; die Verbindung bleibt beim Wechsel bestehen). modus entwurf legt Beitraege im verbundenen System nur als Entwurf an, direkt veroeffentlicht sie. Ein System neu verbinden geht nur in publy.ch (Zugangsdaten). Nur nach ausdruecklichem Ja.",
+      "description": "Wo die Blogbeitraege erscheinen, wie \"Ziel der Beitraege\" in den Einstellungen: subdomain (der Blog, den publy.ch ausliefert), verbindung (das schon verbundene System des Betriebs, etwa WordPress, Shopify oder ein Repo; die Verbindung bleibt beim Wechsel bestehen) oder website (der Blog unter /blog auf der Website, die publy.ch hostet; braucht eine veroeffentlichte Website mit eigener Domain, siehe website und website_domain_verbinden; bisherige Beitraege ziehen mit auf die Domain). modus entwurf legt Beitraege im verbundenen System nur als Entwurf an, direkt veroeffentlicht sie. Ein System neu verbinden geht nur in publy.ch (Zugangsdaten). Nur nach ausdruecklichem Ja.",
       "recht": "veroeffentlichen",
       "inputSchema": {
         "type": "object",
@@ -4300,7 +4300,8 @@
             "type": "string",
             "enum": [
               "subdomain",
-              "verbindung"
+              "verbindung",
+              "website"
             ]
           },
           "modus": {

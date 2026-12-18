@@ -28,7 +28,7 @@ Connect ChatGPT, Claude, Cursor or Claude Code to your [publy.ch](https://publy.
 ## What the assistant can do
 
 - **Social media:** write captions in the business's voice, create drafts with images or a video, schedule posts on up to eight channels, a whole month at once, reschedule, edit and delete scheduled posts, read published posts and their metrics
-- **AI visibility:** read how often ChatGPT, Perplexity, Gemini and Claude mention the business, add and remove measured questions, set the number of blog posts per month and the approval mode, plus the blog's target, look and whether it runs
+- **AI visibility:** read how often ChatGPT, Perplexity, Gemini and Claude mention the business, add and remove measured questions, set the number of blog posts per month and the approval mode, plus the blog's target, look and whether it runs, including the blog under /blog on the website publy.ch hosts
 - **Google Business Profile:** read and edit the whole profile: description, phone, website, categories, opening hours, holidays and more hours such as delivery, service area, opening date, photos, attributes, services, food menu and action links such as "Book". Schedule Google posts (update, event, offer), read the profile check with its score and the search keywords, edit review replies and configure automatic replies
 - **QR codes and forms:** create tracked QR codes, change their target and read their scans; create forms (also from templates), edit texts and fields, publish them and manage their submissions
 - **Replies, brand and on site:** maintain reply snippets and the sign-off line, configure the review widget, maintain the brand and the business facts including the review list and writing style, create job sites and suggest on-site post texts
